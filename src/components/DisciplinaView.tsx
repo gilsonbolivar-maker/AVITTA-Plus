@@ -109,17 +109,17 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
   const exempted = restrictionEval.exemptedByEmergencyExit;
 
   return (
-    <div className="fixed inset-0 z-40 bg-[#111111] text-white flex flex-col overflow-hidden pt-safe pb-safe">
-      <div className="border-b border-[#2A2D34] bg-[#181A1E] px-4 h-[54px] flex items-center justify-between gap-3 shrink-0">
+    <div className="fixed inset-0 z-40 bg-[#FFF7ED] text-[#1F2937] flex flex-col overflow-hidden pt-safe pb-safe">
+      <div className="border-b border-[#FED7AA] bg-[#FFFFFF] px-4 h-[54px] flex items-center justify-between gap-3 shrink-0">
         <button
           type="button"
           onClick={() => setOverlay(null)}
-          className="min-h-[44px] px-2 -ml-2 rounded-xl flex items-center gap-2 text-sm font-semibold text-white hover:bg-[#22252B]"
+          className="min-h-[44px] px-2 -ml-2 rounded-xl flex items-center gap-2 text-sm font-semibold text-[#1F2937] hover:bg-[#FFEDD5]"
         >
           <ArrowLeft className="w-5 h-5" aria-hidden="true" />
           Voltar
         </button>
-        <h1 className="font-display font-extrabold text-base text-white truncate">
+        <h1 className="font-display font-extrabold text-base text-[#1F2937] truncate">
           Modo Disciplina — ALMOST
         </h1>
         <div className="w-10" aria-hidden="true" />
@@ -128,17 +128,17 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
       <div className="flex-1 overflow-y-auto px-4 py-5">
         <div className="max-w-2xl mx-auto space-y-5 pb-8">
           {/* Mandatory PWA Simulation Disclaimer */}
-          <div className="bg-[#353941] rounded-2xl p-4 space-y-2">
+          <div className="bg-[#FFFFFF] rounded-2xl p-4 space-y-2">
             <div className="flex items-start gap-3">
               <ShieldAlert
-                className="w-5 h-5 text-[#D7FF3F] shrink-0 mt-0.5"
+                className="w-5 h-5 text-[#C2410C] shrink-0 mt-0.5"
                 aria-hidden="true"
               />
               <div className="space-y-1">
-                <p className="text-sm font-bold text-white">
+                <p className="text-sm font-bold text-[#1F2937]">
                   Simulação — este PWA não bloqueia outros aplicativos
                 </p>
-                <p className="text-xs text-[#C4CAD4] leading-relaxed">
+                <p className="text-xs text-[#374151] leading-relaxed">
                   No navegador, esta tela simula a barreira de proteção do
                   ALMOST para testar o fluxo na rotina real. Ligações,
                   emergências, acessibilidade e o próprio AVITTA permanecem
@@ -154,27 +154,27 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
               role="alert"
               className={`rounded-2xl p-4 border ${
                 simulatedResult.blocked
-                  ? 'bg-red-950/50 border-red-400/60'
-                  : 'bg-[#22252B] border-[#D7FF3F]/50'
+                  ? 'bg-red-50 border-red-400/60'
+                  : 'bg-[#FFEDD5] border-[#F97316]/50'
               }`}
             >
               <div className="flex items-start gap-3">
                 {simulatedResult.blocked ? (
                   <AlertTriangle
-                    className="w-5 h-5 text-red-300 shrink-0 mt-0.5"
+                    className="w-5 h-5 text-red-700 shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                 ) : (
                   <CheckCircle2
-                    className="w-5 h-5 text-[#D7FF3F] shrink-0 mt-0.5"
+                    className="w-5 h-5 text-[#C2410C] shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                 )}
                 <div className="space-y-1">
-                  <p className="text-sm font-bold text-white">
+                  <p className="text-sm font-bold text-[#1F2937]">
                     {simulatedResult.message}
                   </p>
-                  <p className="text-xs text-[#C4CAD4]">
+                  <p className="text-xs text-[#374151]">
                     {simulatedResult.blocked
                       ? 'Para liberar na simulação, conclua todas as pendências abaixo, reagende ou use uma saída de emergência.'
                       : 'Quando houver um compromisso no horário ou vencido, a barreira simulada voltará a interceptar.'}
@@ -187,7 +187,7 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
           {/* Active Emergency Exits */}
           {exempted.length > 0 && (
             <section className="space-y-2.5" aria-label="Saída de emergência ativa">
-              <h2 className="font-display font-extrabold text-sm text-[#D7FF3F]">
+              <h2 className="font-display font-extrabold text-sm text-[#C2410C]">
                 Saída de emergência em andamento
               </h2>
               {exempted.map((occ) => {
@@ -198,22 +198,22 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
                 return (
                   <div
                     key={occ.id}
-                    className="bg-[#353941] border border-[#D7FF3F]/50 rounded-2xl p-4 space-y-3"
+                    className="bg-[#FFFFFF] border border-[#F97316]/50 rounded-2xl p-4 space-y-3"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="text-sm font-bold text-white truncate">
+                        <p className="text-sm font-bold text-[#1F2937] truncate">
                           {occ.title}
                         </p>
-                        <p className="text-xs text-[#C4CAD4]">
+                        <p className="text-xs text-[#374151]">
                           A simulação retoma automaticamente ao zerar o tempo.
                         </p>
                       </div>
                       <div className="text-right shrink-0">
-                        <span className="block text-[11px] text-[#C4CAD4]">
+                        <span className="block text-[11px] text-[#374151]">
                           Restante
                         </span>
-                        <span className="font-display font-extrabold text-xl text-[#D7FF3F] tabular-nums">
+                        <span className="font-display font-extrabold text-xl text-[#C2410C] tabular-nums">
                           {formatStopwatch(remainingMs)}
                         </span>
                       </div>
@@ -222,7 +222,7 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
                       <button
                         type="button"
                         onClick={() => void handleStartTask(occ)}
-                        className="min-h-[44px] px-4 rounded-xl bg-[#D7FF3F] text-[#111111] font-bold text-xs flex items-center gap-1.5"
+                        className="min-h-[44px] px-4 rounded-xl bg-[#F97316] text-[#1F2937] font-bold text-xs flex items-center gap-1.5"
                       >
                         <Play className="w-4 h-4" aria-hidden="true" />
                         Iniciar atividade agora
@@ -230,7 +230,7 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
                       <button
                         type="button"
                         onClick={() => setReschedulingOcc(occ)}
-                        className="min-h-[44px] px-3.5 rounded-xl bg-[#22252B] text-white font-semibold text-xs flex items-center gap-1.5"
+                        className="min-h-[44px] px-3.5 rounded-xl bg-[#FFEDD5] text-[#1F2937] font-semibold text-xs flex items-center gap-1.5"
                       >
                         <CalendarClock className="w-4 h-4" aria-hidden="true" />
                         Reagendar
@@ -245,24 +245,24 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
           {/* Blocking / Due Pending Tasks */}
           <section className="space-y-3" aria-label="Pendências que ativam a barreira">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display font-extrabold text-base text-white">
+              <h2 className="font-display font-extrabold text-base text-[#1F2937]">
                 Pendências ativas ({blocking.length})
               </h2>
-              <span className="text-xs text-[#A8B0BC] tabular-nums">
+              <span className="text-xs text-[#4B5563] tabular-nums">
                 {blocking.length > 0 ? 'Barreira ativa' : 'Sem bloqueio ativo'}
               </span>
             </div>
 
             {blocking.length === 0 ? (
-              <div className="bg-[#353941] rounded-2xl p-5 text-center space-y-2">
+              <div className="bg-[#FFFFFF] rounded-2xl p-5 text-center space-y-2">
                 <CheckCircle2
-                  className="w-8 h-8 text-[#D7FF3F] mx-auto"
+                  className="w-8 h-8 text-[#C2410C] mx-auto"
                   aria-hidden="true"
                 />
-                <p className="text-sm font-semibold text-white">
+                <p className="text-sm font-semibold text-[#1F2937]">
                   Nenhuma pendência vencida segurando distrações agora.
                 </p>
-                <p className="text-xs text-[#C4CAD4]">
+                <p className="text-xs text-[#374151]">
                   Quando chegar a hora de um compromisso agendado, ele aparecerá
                   aqui até ser concluído ou reagendado.
                 </p>
@@ -272,24 +272,24 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
                 {blocking.map((occ) => (
                   <div
                     key={occ.id}
-                    className="bg-[#353941] rounded-2xl p-4 space-y-3.5"
+                    className="bg-[#FFFFFF] rounded-2xl p-4 space-y-3.5"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-semibold text-[#D7FF3F] tabular-nums">
+                        <span className="text-xs font-semibold text-[#C2410C] tabular-nums">
                           {formatDateBR(occ.scheduledDate)} · {occ.scheduledTime} ·{' '}
                           {occ.durationMinutes} min
                         </span>
-                        <span className="text-xs text-[#C4CAD4]">
+                        <span className="text-xs text-[#374151]">
                           {occ.status === 'in_progress'
                             ? 'Em execução'
                             : 'Aguardando início'}
                         </span>
                       </div>
-                      <h3 className="font-display font-extrabold text-base text-white">
+                      <h3 className="font-display font-extrabold text-base text-[#1F2937]">
                         {occ.title}
                       </h3>
-                      <p className="text-xs text-[#C4CAD4]">
+                      <p className="text-xs text-[#374151]">
                         Evidência exigida: {describeEvidenceRequirements(occ.evidenceRules)}
                       </p>
                     </div>
@@ -298,7 +298,7 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
                       <button
                         type="button"
                         onClick={() => void handleStartTask(occ)}
-                        className="min-h-[46px] px-4 rounded-xl bg-[#D7FF3F] hover:bg-[#c8f030] text-[#111111] font-bold text-xs flex items-center justify-center gap-1.5"
+                        className="min-h-[46px] px-4 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-[#1F2937] font-bold text-xs flex items-center justify-center gap-1.5"
                       >
                         <Play className="w-4 h-4" aria-hidden="true" />
                         Iniciar
@@ -306,7 +306,7 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
                       <button
                         type="button"
                         onClick={() => setReschedulingOcc(occ)}
-                        className="min-h-[46px] px-4 rounded-xl bg-[#22252B] hover:bg-[#2a2e36] text-white font-semibold text-xs flex items-center justify-center gap-1.5"
+                        className="min-h-[46px] px-4 rounded-xl bg-[#FFEDD5] hover:bg-[#FED7AA] text-[#1F2937] font-semibold text-xs flex items-center justify-center gap-1.5"
                       >
                         <CalendarClock className="w-4 h-4" aria-hidden="true" />
                         Reagendar
@@ -318,9 +318,9 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
                           setExitError(null);
                           setExitTargetOcc(occ);
                         }}
-                        className="min-h-[46px] px-3 rounded-xl bg-[#22252B] hover:bg-[#2a2e36] text-white font-semibold text-xs flex items-center justify-center gap-1.5 disabled:opacity-45 disabled:cursor-not-allowed"
+                        className="min-h-[46px] px-3 rounded-xl bg-[#FFEDD5] hover:bg-[#FED7AA] text-[#1F2937] font-semibold text-xs flex items-center justify-center gap-1.5 disabled:opacity-45 disabled:cursor-not-allowed"
                       >
-                        <Clock className="w-4 h-4 text-amber-300" aria-hidden="true" />
+                        <Clock className="w-4 h-4 text-amber-800" aria-hidden="true" />
                         {occ.emergencyExitUsed
                           ? 'Saída já usada (1x)'
                           : `Saída (${DISCIPLINE_CONFIG.EMERGENCY_EXIT_DURATION_MINUTES} min)`}
@@ -333,14 +333,14 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
           </section>
 
           {/* Test Distraction Barrier */}
-          <section className="bg-[#353941] rounded-2xl p-4 space-y-3">
+          <section className="bg-[#FFFFFF] rounded-2xl p-4 space-y-3">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="font-display font-extrabold text-sm text-white flex items-center gap-2">
-                  <Smartphone className="w-4 h-4 text-[#D7FF3F]" aria-hidden="true" />
+                <h2 className="font-display font-extrabold text-sm text-[#1F2937] flex items-center gap-2">
+                  <Smartphone className="w-4 h-4 text-[#C2410C]" aria-hidden="true" />
                   Testar barreira simulada
                 </h2>
-                <p className="text-xs text-[#C4CAD4] mt-1">
+                <p className="text-xs text-[#374151] mt-1">
                   Toque em qualquer item abaixo para simular a tentativa de abrir
                   uma distração configurada.
                 </p>
@@ -348,7 +348,7 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
             </div>
 
             {settings.distractions.length === 0 ? (
-              <p className="text-xs text-[#A8B0BC]">
+              <p className="text-xs text-[#4B5563]">
                 Nenhuma distração configurada. Adicione itens em Configurações.
               </p>
             ) : (
@@ -358,7 +358,7 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
                     key={app}
                     type="button"
                     onClick={() => handleSimulateApp(app)}
-                    className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#22252B] hover:bg-[#2b3038] text-white text-xs font-semibold transition-colors"
+                    className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FFEDD5] hover:bg-[#FED7AA] text-[#1F2937] text-xs font-semibold transition-colors"
                   >
                     Simular abertura do {app}
                   </button>
@@ -372,25 +372,25 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
       {/* Emergency Exit Confirmation Modal */}
       {exitTargetOcc && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="exit-modal-title"
         >
           <form
             onSubmit={handleConfirmExit}
-            className="w-full sm:max-w-md bg-[#1A1C21] border border-[#353941] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 pb-safe"
+            className="w-full sm:max-w-md bg-[#FFFFFF] border border-[#FED7AA] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 pb-safe"
           >
             <div className="space-y-1">
               <h3
                 id="exit-modal-title"
-                className="font-display font-extrabold text-lg text-white"
+                className="font-display font-extrabold text-lg text-[#1F2937]"
               >
                 Confirmar saída de emergência
               </h3>
-              <p className="text-xs text-[#C4CAD4] leading-relaxed">
+              <p className="text-xs text-[#374151] leading-relaxed">
                 Libera a simulação por{' '}
-                <strong className="text-white">
+                <strong className="text-[#1F2937]">
                   {DISCIPLINE_CONFIG.EMERGENCY_EXIT_DURATION_MINUTES} minutos
                 </strong>{' '}
                 (uso único nesta ocorrência: {exitTargetOcc.title}). O uso será
@@ -401,7 +401,7 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
             <div className="space-y-1.5">
               <label
                 htmlFor="exit-reason-input"
-                className="block text-xs font-semibold text-[#C4CAD4]"
+                className="block text-xs font-semibold text-[#374151]"
               >
                 Motivo (opcional)
               </label>
@@ -411,12 +411,12 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
                 value={exitReason}
                 onChange={(e) => setExitReason(e.target.value)}
                 placeholder="Ex.: Responder mensagem urgente"
-                className="w-full min-h-[46px] rounded-xl bg-[#22252B] border border-[#353941] focus:border-[#D7FF3F] focus:outline-none px-3.5 text-sm text-white placeholder:text-[#7B8494]"
+                className="w-full min-h-[46px] rounded-xl bg-[#FFEDD5] border border-[#FED7AA] focus:border-[#F97316] focus:outline-none px-3.5 text-sm text-[#1F2937] placeholder:text-[#4B5563]"
               />
             </div>
 
             {exitError && (
-              <p className="text-xs text-red-300">{exitError}</p>
+              <p className="text-xs text-red-700">{exitError}</p>
             )}
 
             <div className="flex items-center gap-3">
@@ -426,14 +426,14 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
                   setExitTargetOcc(null);
                   setExitReason('');
                 }}
-                className="flex-1 min-h-[46px] rounded-xl bg-[#22252B] text-white font-semibold text-sm"
+                className="flex-1 min-h-[46px] rounded-xl bg-[#FFEDD5] text-[#1F2937] font-semibold text-sm"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={exitBusy}
-                className="flex-1 min-h-[46px] rounded-xl bg-[#D7FF3F] text-[#111111] font-bold text-sm disabled:opacity-60"
+                className="flex-1 min-h-[46px] rounded-xl bg-[#F97316] text-[#1F2937] font-bold text-sm disabled:opacity-60"
               >
                 {exitBusy
                   ? 'Ativando...'

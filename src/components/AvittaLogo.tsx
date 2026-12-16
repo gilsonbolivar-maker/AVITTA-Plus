@@ -19,21 +19,21 @@ export const AvittaLogo: React.FC<AvittaLogoProps> = ({
       className={className}
       aria-hidden="true"
     >
-      <rect width="64" height="64" rx="16" fill="#22252B" />
+      <rect width="64" height="64" rx="16" fill="#C2410C" />
       <rect
         x="1.5"
         y="1.5"
         width="61"
         height="61"
         rx="14.5"
-        stroke="#353941"
+        stroke="#9A3412"
         strokeWidth="2"
       />
       <path
         d="M32 14L17 50H24.5L27.8 41.5H36.2L39.5 50H47L32 14ZM29.8 35.5L32 29.2L34.2 35.5H29.8Z"
-        fill="#D7FF3F"
+        fill="#FFEDD5"
       />
-      <rect x="26.5" y="36.2" width="11" height="2.8" rx="1.4" fill="#D7FF3F" />
+      <rect x="26.5" y="36.2" width="11" height="2.8" rx="1.4" fill="#FFEDD5" />
     </svg>
   );
 };

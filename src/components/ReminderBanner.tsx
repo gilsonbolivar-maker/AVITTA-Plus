@@ -25,13 +25,13 @@ export const ReminderBanner: React.FC = () => {
       aria-live="polite"
       className="max-w-5xl mx-auto px-4 pt-3"
     >
-      <div className="bg-[#353941] border border-[#D7FF3F]/60 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-[#FFFFFF] border border-[#F97316]/60 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-[#D7FF3F] text-[#111111] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#F97316] text-[#1F2937] flex items-center justify-center shrink-0">
             <Bell className="w-5 h-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-[#D7FF3F]">
+            <p className="text-xs font-semibold text-[#C2410C]">
               {first.kind === 'due_now'
                 ? `No horário (${first.scheduledTime})`
                 : `Em até 10 min (${first.scheduledTime})`}
@@ -39,7 +39,7 @@ export const ReminderBanner: React.FC = () => {
                 ? ` · +${activeReminders.length - 1} aviso(s)`
                 : ''}
             </p>
-            <p className="text-sm font-bold text-white truncate">
+            <p className="text-sm font-bold text-[#1F2937] truncate">
               {first.title}
             </p>
           </div>
@@ -49,7 +49,7 @@ export const ReminderBanner: React.FC = () => {
           <button
             type="button"
             onClick={() => void handleStart()}
-            className="min-h-[44px] px-4 rounded-xl bg-[#D7FF3F] text-[#111111] font-bold text-xs flex items-center gap-1.5 whitespace-nowrap"
+            className="min-h-[44px] px-4 rounded-xl bg-[#F97316] text-[#1F2937] font-bold text-xs flex items-center gap-1.5 whitespace-nowrap"
           >
             <Play className="w-4 h-4" aria-hidden="true" />
             Iniciar
@@ -63,16 +63,16 @@ export const ReminderBanner: React.FC = () => {
                 focusOccurrenceId: first.occurrenceId,
               });
             }}
-            className="min-h-[44px] px-3 rounded-xl bg-[#22252B] hover:bg-[#2b2f37] text-white font-medium text-xs flex items-center gap-1.5 whitespace-nowrap"
+            className="min-h-[44px] px-3 rounded-xl bg-[#FFEDD5] hover:bg-[#FED7AA] text-[#1F2937] font-medium text-xs flex items-center gap-1.5 whitespace-nowrap"
           >
-            <ShieldAlert className="w-4 h-4 text-[#D7FF3F]" aria-hidden="true" />
+            <ShieldAlert className="w-4 h-4 text-[#C2410C]" aria-hidden="true" />
             Disciplina
           </button>
           <button
             type="button"
             onClick={() => dismissReminder(first.key)}
             aria-label="Dispensar lembrete"
-            className="min-h-[44px] min-w-[44px] rounded-xl bg-[#22252B] hover:bg-[#2b2f37] text-[#C4CAD4] flex items-center justify-center"
+            className="min-h-[44px] min-w-[44px] rounded-xl bg-[#FFEDD5] hover:bg-[#FED7AA] text-[#374151] flex items-center justify-center"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>

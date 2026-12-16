@@ -131,23 +131,23 @@ export const HistoricoView: React.FC = () => {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display font-extrabold text-2xl text-white tracking-tight">
+        <h1 className="font-display font-extrabold text-2xl text-[#1F2937] tracking-tight">
           Histórico
         </h1>
-        <p className="text-xs text-[#A8B0BC] mt-0.5">
+        <p className="text-xs text-[#4B5563] mt-0.5">
           Evidências salvas, pendências anteriores e sequência de eventos
         </p>
       </div>
 
       {/* View Mode Switch */}
-      <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#22252B] rounded-2xl">
+      <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#FFEDD5] rounded-2xl">
         <button
           type="button"
           onClick={() => setViewMode('ocorrencias')}
           className={`min-h-[44px] rounded-xl text-xs font-bold transition-colors ${
             viewMode === 'ocorrencias'
-              ? 'bg-[#D7FF3F] text-[#111111]'
-              : 'text-[#C4CAD4] hover:text-white'
+              ? 'bg-[#F97316] text-[#1F2937]'
+              : 'text-[#374151] hover:text-[#1F2937]'
           }`}
         >
           Ocorrências e evidências
@@ -157,8 +157,8 @@ export const HistoricoView: React.FC = () => {
           onClick={() => setViewMode('eventos')}
           className={`min-h-[44px] rounded-xl text-xs font-bold transition-colors ${
             viewMode === 'eventos'
-              ? 'bg-[#D7FF3F] text-[#111111]'
-              : 'text-[#C4CAD4] hover:text-white'
+              ? 'bg-[#F97316] text-[#1F2937]'
+              : 'text-[#374151] hover:text-[#1F2937]'
           }`}
         >
           Sequência de eventos ({filteredEvents.length})
@@ -182,8 +182,8 @@ export const HistoricoView: React.FC = () => {
               onClick={() => setPeriod(p.id)}
               className={`min-h-[40px] px-3.5 rounded-xl text-xs font-semibold transition-colors ${
                 period === p.id
-                  ? 'bg-[#D7FF3F] text-[#111111] font-bold'
-                  : 'bg-[#22252B] text-[#C4CAD4] hover:text-white'
+                  ? 'bg-[#F97316] text-[#1F2937] font-bold'
+                  : 'bg-[#FFEDD5] text-[#374151] hover:text-[#1F2937]'
               }`}
             >
               {p.label}
@@ -208,8 +208,8 @@ export const HistoricoView: React.FC = () => {
               onClick={() => setStatusFilter(s.id)}
               className={`min-h-[40px] px-3 rounded-xl text-xs font-semibold transition-colors ${
                 statusFilter === s.id
-                  ? 'bg-[#353941] border border-[#D7FF3F] text-[#D7FF3F]'
-                  : 'bg-[#22252B] text-[#A8B0BC] hover:text-white'
+                  ? 'bg-[#FFFFFF] border border-[#F97316] text-[#C2410C]'
+                  : 'bg-[#FFEDD5] text-[#4B5563] hover:text-[#1F2937]'
               }`}
             >
               {s.label}
@@ -220,7 +220,7 @@ export const HistoricoView: React.FC = () => {
 
       {viewMode === 'ocorrencias' ? (
         resolvedList.length === 0 ? (
-          <div className="bg-[#353941] rounded-2xl p-6 text-center text-xs text-[#C4CAD4]">
+          <div className="bg-[#FFFFFF] rounded-2xl p-6 text-center text-xs text-[#374151]">
             Nenhuma ocorrência encontrada para os filtros selecionados.
           </div>
         ) : (
@@ -238,12 +238,12 @@ export const HistoricoView: React.FC = () => {
               return (
                 <div
                   key={occ.id}
-                  className="bg-[#353941] rounded-2xl p-4 space-y-2.5"
+                  className="bg-[#FFFFFF] rounded-2xl p-4 space-y-2.5"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-x-2 text-xs tabular-nums">
-                        <span className="font-semibold text-[#D7FF3F]">
+                        <span className="font-semibold text-[#C2410C]">
                           {formatDateBR(occ.scheduledDate)} · {occ.scheduledTime}
                         </span>
                         <span aria-hidden="true">·</span>
@@ -251,27 +251,27 @@ export const HistoricoView: React.FC = () => {
                           <span
                             className={
                               occ.isLate
-                                ? 'text-amber-300 font-semibold'
-                                : 'text-[#D7FF3F] font-semibold'
+                                ? 'text-amber-800 font-semibold'
+                                : 'text-[#C2410C] font-semibold'
                             }
                           >
                             {occ.isLate ? 'Concluída tardia' : 'Concluída'}
                           </span>
                         ) : isPastUncompleted ? (
-                          <span className="text-red-300 font-semibold">
+                          <span className="text-red-700 font-semibold">
                             Não cumprida no dia (pendente)
                           </span>
                         ) : (
-                          <span className="text-[#C4CAD4]">Pendente</span>
+                          <span className="text-[#374151]">Pendente</span>
                         )}
                       </div>
 
-                      <h3 className="font-display font-extrabold text-base text-white">
+                      <h3 className="font-display font-extrabold text-base text-[#1F2937]">
                         {occ.title}
                       </h3>
 
                       {occ.isRescheduled && (
-                        <p className="text-xs text-amber-300 tabular-nums">
+                        <p className="text-xs text-amber-800 tabular-nums">
                           Reagendada {occ.rescheduleCount}x (original:{' '}
                           {formatDateBR(occ.originalDate)} às {occ.originalTime})
                           {occ.rescheduleReason
@@ -281,14 +281,14 @@ export const HistoricoView: React.FC = () => {
                       )}
 
                       {occ.completedAt && (
-                        <p className="text-xs text-[#C4CAD4] tabular-nums">
+                        <p className="text-xs text-[#374151] tabular-nums">
                           Registrada em {formatTimeTimestampBR(occ.completedAt)} ·
                           Tempo: {formatStopwatch(occ.evidence?.elapsedMs ?? 0)}
                         </p>
                       )}
 
                       {occ.emergencyExitUsed && (
-                        <p className="text-xs text-amber-200">
+                        <p className="text-xs text-amber-900">
                           Saída de emergência utilizada
                           {occ.emergencyExitReason
                             ? `: ${occ.emergencyExitReason}`
@@ -299,12 +299,12 @@ export const HistoricoView: React.FC = () => {
 
                     {occ.status === 'completed' ? (
                       <CheckCircle2
-                        className="w-5 h-5 text-[#D7FF3F] shrink-0"
+                        className="w-5 h-5 text-[#C2410C] shrink-0"
                         aria-hidden="true"
                       />
                     ) : (
                       <Clock
-                        className="w-5 h-5 text-[#A8B0BC] shrink-0"
+                        className="w-5 h-5 text-[#4B5563] shrink-0"
                         aria-hidden="true"
                       />
                     )}
@@ -315,9 +315,9 @@ export const HistoricoView: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => void openEvidenceModal(occ)}
-                        className="min-h-[44px] px-3.5 rounded-xl bg-[#22252B] hover:bg-[#2a2e36] text-white font-semibold text-xs flex items-center gap-1.5"
+                        className="min-h-[44px] px-3.5 rounded-xl bg-[#FFEDD5] hover:bg-[#FED7AA] text-[#1F2937] font-semibold text-xs flex items-center gap-1.5"
                       >
-                        <Eye className="w-4 h-4 text-[#D7FF3F]" aria-hidden="true" />
+                        <Eye className="w-4 h-4 text-[#C2410C]" aria-hidden="true" />
                         Ver evidência
                         {hasPhoto ? ' (foto)' : ''}
                       </button>
@@ -330,7 +330,7 @@ export const HistoricoView: React.FC = () => {
                           onClick={() =>
                             setOverlay({ type: 'execucao', occurrenceId: occ.id })
                           }
-                          className="min-h-[44px] px-3.5 rounded-xl bg-[#D7FF3F] text-[#111111] font-bold text-xs"
+                          className="min-h-[44px] px-3.5 rounded-xl bg-[#F97316] text-[#1F2937] font-bold text-xs"
                         >
                           {isPastUncompleted
                             ? 'Concluir agora (tardia)'
@@ -339,7 +339,7 @@ export const HistoricoView: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setReschedulingOcc(occ)}
-                          className="min-h-[44px] px-3.5 rounded-xl bg-[#22252B] hover:bg-[#2a2e36] text-white font-semibold text-xs flex items-center gap-1.5"
+                          className="min-h-[44px] px-3.5 rounded-xl bg-[#FFEDD5] hover:bg-[#FED7AA] text-[#1F2937] font-semibold text-xs flex items-center gap-1.5"
                         >
                           <CalendarClock className="w-4 h-4" aria-hidden="true" />
                           Reagendar
@@ -355,7 +355,7 @@ export const HistoricoView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setVisibleOccurrencesCount((c) => c + PAGE_SIZE)}
-                className="w-full min-h-[46px] rounded-2xl bg-[#22252B] hover:bg-[#353941] border border-[#353941] text-white font-semibold text-xs"
+                className="w-full min-h-[46px] rounded-2xl bg-[#FFEDD5] hover:bg-[#FFEDD5] border border-[#FED7AA] text-[#1F2937] font-semibold text-xs"
               >
                 Carregar mais ocorrências ({resolvedList.length - visibleOccurrencesCount} restantes)
               </button>
@@ -363,7 +363,7 @@ export const HistoricoView: React.FC = () => {
           </div>
         )
       ) : filteredEvents.length === 0 ? (
-        <div className="bg-[#353941] rounded-2xl p-6 text-center text-xs text-[#C4CAD4]">
+        <div className="bg-[#FFFFFF] rounded-2xl p-6 text-center text-xs text-[#374151]">
           Nenhum evento registrado para este filtro.
         </div>
       ) : (
@@ -371,15 +371,15 @@ export const HistoricoView: React.FC = () => {
           {filteredEvents.slice(0, visibleEventsCount).map((evt) => (
             <div
               key={evt.id}
-              className="bg-[#353941] rounded-2xl p-3.5 space-y-1"
+              className="bg-[#FFFFFF] rounded-2xl p-3.5 space-y-1"
             >
-              <div className="flex items-center justify-between gap-2 text-[11px] text-[#A8B0BC] tabular-nums">
-                <span className="font-semibold text-[#D7FF3F]">
+              <div className="flex items-center justify-between gap-2 text-[11px] text-[#4B5563] tabular-nums">
+                <span className="font-semibold text-[#C2410C]">
                   {formatTimeTimestampBR(evt.timestamp)}
                 </span>
                 <span>{evt.taskTitle}</span>
               </div>
-              <p className="text-xs text-white leading-relaxed">{evt.message}</p>
+              <p className="text-xs text-[#1F2937] leading-relaxed">{evt.message}</p>
             </div>
           ))}
 
@@ -387,7 +387,7 @@ export const HistoricoView: React.FC = () => {
             <button
               type="button"
               onClick={() => setVisibleEventsCount((c) => c + PAGE_SIZE)}
-              className="w-full min-h-[46px] rounded-2xl bg-[#22252B] hover:bg-[#353941] border border-[#353941] text-white font-semibold text-xs"
+              className="w-full min-h-[46px] rounded-2xl bg-[#FFEDD5] hover:bg-[#FFEDD5] border border-[#FED7AA] text-[#1F2937] font-semibold text-xs"
             >
               Carregar mais eventos ({filteredEvents.length - visibleEventsCount} restantes)
             </button>
@@ -398,16 +398,16 @@ export const HistoricoView: React.FC = () => {
       {/* Evidence Detail Modal */}
       {previewEvidence && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="evidence-detail-title"
         >
-          <div className="w-full sm:max-w-lg bg-[#1A1C21] border border-[#353941] rounded-t-3xl sm:rounded-3xl max-h-[90dvh] flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#2A2D34]">
+          <div className="w-full sm:max-w-lg bg-[#FFFFFF] border border-[#FED7AA] rounded-t-3xl sm:rounded-3xl max-h-[90dvh] flex flex-col overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#FED7AA]">
               <h2
                 id="evidence-detail-title"
-                className="font-display font-extrabold text-base text-white truncate"
+                className="font-display font-extrabold text-base text-[#1F2937] truncate"
               >
                 Evidência — {previewEvidence.occ.title}
               </h2>
@@ -415,7 +415,7 @@ export const HistoricoView: React.FC = () => {
                 type="button"
                 onClick={() => setPreviewEvidence(null)}
                 aria-label="Fechar"
-                className="min-h-[44px] min-w-[44px] rounded-xl bg-[#22252B] text-[#C4CAD4] flex items-center justify-center"
+                className="min-h-[44px] min-w-[44px] rounded-xl bg-[#FFEDD5] text-[#374151] flex items-center justify-center"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -423,7 +423,7 @@ export const HistoricoView: React.FC = () => {
 
             <div className="overflow-y-auto p-5 space-y-4 pb-safe">
               {previewEvidence.photoUrl ? (
-                <div className="rounded-2xl overflow-hidden bg-black border border-[#353941]">
+                <div className="rounded-2xl overflow-hidden bg-black border border-[#FED7AA]">
                   <img
                     src={previewEvidence.photoUrl}
                     alt={`Evidência de ${previewEvidence.occ.title}`}
@@ -431,25 +431,25 @@ export const HistoricoView: React.FC = () => {
                   />
                 </div>
               ) : (
-                <div className="bg-[#22252B] rounded-xl p-3 flex items-center gap-2 text-xs text-[#A8B0BC]">
+                <div className="bg-[#FFEDD5] rounded-xl p-3 flex items-center gap-2 text-xs text-[#4B5563]">
                   <Camera className="w-4 h-4" aria-hidden="true" />
                   <span>Nenhuma foto anexada nesta ocorrência.</span>
                 </div>
               )}
 
-              <div className="bg-[#353941] rounded-2xl p-4 space-y-2 text-xs">
-                <div className="flex items-center gap-2 font-semibold text-white">
-                  <FileText className="w-4 h-4 text-[#D7FF3F]" aria-hidden="true" />
+              <div className="bg-[#FFFFFF] rounded-2xl p-4 space-y-2 text-xs">
+                <div className="flex items-center gap-2 font-semibold text-[#1F2937]">
+                  <FileText className="w-4 h-4 text-[#C2410C]" aria-hidden="true" />
                   Observações registradas
                 </div>
-                <p className="text-[#E2E6ED] whitespace-pre-wrap">
+                <p className="text-[#1F2937] whitespace-pre-wrap">
                   {previewEvidence.occ.evidence?.note ??
                     previewEvidence.occ.evidenceDraft?.note ??
                     'Sem observações digitadas.'}
                 </p>
               </div>
 
-              <div className="text-xs text-[#A8B0BC] space-y-1 tabular-nums">
+              <div className="text-xs text-[#4B5563] space-y-1 tabular-nums">
                 <p>
                   Programada para:{' '}
                   {formatDateBR(previewEvidence.occ.scheduledDate)} às{' '}

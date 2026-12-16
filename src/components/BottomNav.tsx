@@ -25,7 +25,7 @@ export const BottomNav: React.FC = () => {
   return (
     <nav
       aria-label="Navegação principal"
-      className="fixed bottom-0 left-0 right-0 z-40 bg-[#181A1E]/95 backdrop-blur-md border-t border-[#2A2D34] pb-safe"
+      className="fixed bottom-0 left-0 right-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-t border-[#FED7AA] pb-safe"
     >
       <div
         className={`max-w-5xl mx-auto grid ${tabs.length === 2 ? 'grid-cols-2' : 'grid-cols-4'} items-center h-[58px]`}
@@ -41,8 +41,8 @@ export const BottomNav: React.FC = () => {
               aria-current={isActive ? 'page' : undefined}
               className={`min-h-[44px] h-full flex flex-col items-center justify-center gap-0.5 transition-colors px-1 ${
                 isActive
-                  ? 'text-[#D7FF3F]'
-                  : 'text-[#A8B0BC] hover:text-white'
+                  ? 'text-[#C2410C]'
+                  : 'text-[#4B5563] hover:text-[#1F2937]'
               }`}
             >
               <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />

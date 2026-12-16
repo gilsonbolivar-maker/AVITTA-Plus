@@ -100,10 +100,10 @@ export const RotinaView: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="font-display font-extrabold text-2xl text-white tracking-tight">
+          <h1 className="font-display font-extrabold text-2xl text-[#1F2937] tracking-tight">
             Minha rotina
           </h1>
-          <p className="text-xs text-[#A8B0BC] mt-0.5">
+          <p className="text-xs text-[#4B5563] mt-0.5">
             Agenda interna do AVITTA em horário local (24h)
           </p>
         </div>
@@ -111,7 +111,7 @@ export const RotinaView: React.FC = () => {
         <button
           type="button"
           onClick={() => setShowCreateModal(true)}
-          className="min-h-[46px] px-4 rounded-2xl bg-[#D7FF3F] hover:bg-[#c8f030] text-[#111111] font-bold text-sm flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+          className="min-h-[46px] px-4 rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-[#1F2937] font-bold text-sm flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
         >
           <Plus className="w-5 h-5" aria-hidden="true" />
           Novo compromisso
@@ -119,14 +119,14 @@ export const RotinaView: React.FC = () => {
       </div>
 
       {/* Segmented filter */}
-      <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#22252B] rounded-2xl">
+      <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#FFEDD5] rounded-2xl">
         <button
           type="button"
           onClick={() => setSubView('agenda')}
           className={`min-h-[44px] rounded-xl text-xs font-bold transition-colors ${
             subView === 'agenda'
-              ? 'bg-[#D7FF3F] text-[#111111]'
-              : 'text-[#C4CAD4] hover:text-white'
+              ? 'bg-[#F97316] text-[#1F2937]'
+              : 'text-[#374151] hover:text-[#1F2937]'
           }`}
         >
           Próximos 21 dias ({upcomingOccurrences.length})
@@ -136,8 +136,8 @@ export const RotinaView: React.FC = () => {
           onClick={() => setSubView('compromissos')}
           className={`min-h-[44px] rounded-xl text-xs font-bold transition-colors ${
             subView === 'compromissos'
-              ? 'bg-[#D7FF3F] text-[#111111]'
-              : 'text-[#C4CAD4] hover:text-white'
+              ? 'bg-[#F97316] text-[#1F2937]'
+              : 'text-[#374151] hover:text-[#1F2937]'
           }`}
         >
           Séries e regras ({series.length})
@@ -146,15 +146,15 @@ export const RotinaView: React.FC = () => {
 
       {subView === 'agenda' ? (
         groupedByDate.length === 0 ? (
-          <div className="bg-[#353941] rounded-2xl p-6 text-center space-y-3">
+          <div className="bg-[#FFFFFF] rounded-2xl p-6 text-center space-y-3">
             <Calendar
-              className="w-8 h-8 text-[#D7FF3F] mx-auto"
+              className="w-8 h-8 text-[#C2410C] mx-auto"
               aria-hidden="true"
             />
-            <p className="font-display font-extrabold text-base text-white">
+            <p className="font-display font-extrabold text-base text-[#1F2937]">
               Nenhum compromisso nos próximos dias
             </p>
-            <p className="text-xs text-[#C4CAD4]">
+            <p className="text-xs text-[#374151]">
               Toque em &ldquo;Novo compromisso&rdquo; para agendar uma tarefa única,
               diária ou em dias específicos da semana.
             </p>
@@ -163,7 +163,7 @@ export const RotinaView: React.FC = () => {
           <div className="space-y-5">
             {groupedByDate.map(([dateKey, items]) => (
               <section key={dateKey} className="space-y-2.5">
-                <h2 className="font-display font-extrabold text-sm text-[#D7FF3F] px-1">
+                <h2 className="font-display font-extrabold text-sm text-[#C2410C] px-1">
                   {formatDayHeader(dateKey)}
                 </h2>
                 <div className="space-y-3">
@@ -172,12 +172,12 @@ export const RotinaView: React.FC = () => {
                     return (
                       <div
                         key={occ.id}
-                        className="bg-[#353941] rounded-2xl p-4 space-y-3"
+                        className="bg-[#FFFFFF] rounded-2xl p-4 space-y-3"
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0 space-y-1">
-                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#C4CAD4] tabular-nums">
-                              <span className="font-bold text-[#D7FF3F]">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#374151] tabular-nums">
+                              <span className="font-bold text-[#C2410C]">
                                 {occ.scheduledTime}
                               </span>
                               <span aria-hidden="true">·</span>
@@ -189,7 +189,7 @@ export const RotinaView: React.FC = () => {
                               {occ.isRescheduled && (
                                 <>
                                   <span aria-hidden="true">·</span>
-                                  <span className="text-amber-300">
+                                  <span className="text-amber-800">
                                     Movida de {formatDateBR(occ.originalDate)} às{' '}
                                     {occ.originalTime}
                                   </span>
@@ -197,11 +197,11 @@ export const RotinaView: React.FC = () => {
                               )}
                             </div>
 
-                            <h3 className="font-display font-extrabold text-base text-white">
+                            <h3 className="font-display font-extrabold text-base text-[#1F2937]">
                               {occ.title}
                             </h3>
 
-                            <p className="text-xs text-[#A8B0BC]">
+                            <p className="text-xs text-[#4B5563]">
                               {describeEvidenceRequirements(occ.evidenceRules)}
                               {occ.status === 'completed'
                                 ? occ.isLate
@@ -222,7 +222,7 @@ export const RotinaView: React.FC = () => {
                                   occurrenceId: occ.id,
                                 })
                               }
-                              className="min-h-[44px] px-3.5 rounded-xl bg-[#D7FF3F] text-[#111111] font-bold text-xs flex items-center gap-1.5"
+                              className="min-h-[44px] px-3.5 rounded-xl bg-[#F97316] text-[#1F2937] font-bold text-xs flex items-center gap-1.5"
                             >
                               <Play className="w-4 h-4" aria-hidden="true" />
                               Executar
@@ -230,7 +230,7 @@ export const RotinaView: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => setReschedulingOcc(occ)}
-                              className="min-h-[44px] px-3.5 rounded-xl bg-[#22252B] hover:bg-[#2a2e36] text-white font-semibold text-xs flex items-center gap-1.5"
+                              className="min-h-[44px] px-3.5 rounded-xl bg-[#FFEDD5] hover:bg-[#FED7AA] text-[#1F2937] font-semibold text-xs flex items-center gap-1.5"
                             >
                               <CalendarClock className="w-4 h-4" aria-hidden="true" />
                               Reagendar
@@ -244,7 +244,7 @@ export const RotinaView: React.FC = () => {
                                     pivot: occ,
                                   })
                                 }
-                                className="min-h-[44px] px-3 rounded-xl bg-[#22252B] hover:bg-[#2a2e36] text-[#C4CAD4] hover:text-white font-semibold text-xs flex items-center gap-1.5"
+                                className="min-h-[44px] px-3 rounded-xl bg-[#FFEDD5] hover:bg-[#FED7AA] text-[#374151] hover:text-[#1F2937] font-semibold text-xs flex items-center gap-1.5"
                               >
                                 <Edit3 className="w-4 h-4" aria-hidden="true" />
                                 Editar
@@ -260,7 +260,7 @@ export const RotinaView: React.FC = () => {
                                   })
                                 }
                                 aria-label={`Excluir ${occ.title}`}
-                                className="min-h-[44px] min-w-[44px] rounded-xl bg-[#22252B] hover:bg-red-950/60 text-[#C4CAD4] hover:text-red-300 flex items-center justify-center"
+                                className="min-h-[44px] min-w-[44px] rounded-xl bg-[#FFEDD5] hover:bg-red-50 text-[#374151] hover:text-red-700 flex items-center justify-center"
                               >
                                 <Trash2 className="w-4 h-4" aria-hidden="true" />
                               </button>
@@ -274,7 +274,7 @@ export const RotinaView: React.FC = () => {
                                     focusOccurrenceId: occ.id,
                                   })
                                 }
-                                className="min-h-[44px] px-3 rounded-xl bg-[#22252B] text-[#D7FF3F] font-semibold text-xs flex items-center gap-1.5"
+                                className="min-h-[44px] px-3 rounded-xl bg-[#FFEDD5] text-[#C2410C] font-semibold text-xs flex items-center gap-1.5"
                               >
                                 <ShieldAlert className="w-4 h-4" aria-hidden="true" />
                                 Disciplina
@@ -291,21 +291,21 @@ export const RotinaView: React.FC = () => {
           </div>
         )
       ) : series.length === 0 ? (
-        <div className="bg-[#353941] rounded-2xl p-6 text-center space-y-2">
-          <Repeat className="w-8 h-8 text-[#D7FF3F] mx-auto" aria-hidden="true" />
-          <p className="font-display font-extrabold text-base text-white">
+        <div className="bg-[#FFFFFF] rounded-2xl p-6 text-center space-y-2">
+          <Repeat className="w-8 h-8 text-[#C2410C] mx-auto" aria-hidden="true" />
+          <p className="font-display font-extrabold text-base text-[#1F2937]">
             Nenhum compromisso cadastrado
           </p>
-          <p className="text-xs text-[#C4CAD4]">
+          <p className="text-xs text-[#374151]">
             Crie sua primeira rotina clicando em &ldquo;Novo compromisso&rdquo;.
           </p>
         </div>
       ) : (
         <div className="space-y-3">
           {series.map((s) => (
-            <div key={s.id} className="bg-[#353941] rounded-2xl p-4 space-y-3">
+            <div key={s.id} className="bg-[#FFFFFF] rounded-2xl p-4 space-y-3">
               <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-x-2 text-xs text-[#D7FF3F] tabular-nums">
+                <div className="flex flex-wrap items-center gap-x-2 text-xs text-[#C2410C] tabular-nums">
                   <span className="font-bold">{s.time}</span>
                   <span aria-hidden="true">·</span>
                   <span>{formatRecurrenceLabel(s)}</span>
@@ -314,19 +314,19 @@ export const RotinaView: React.FC = () => {
                   {s.endDate && (
                     <>
                       <span aria-hidden="true">·</span>
-                      <span className="text-[#A8B0BC]">
+                      <span className="text-[#4B5563]">
                         Até {formatDateBR(s.endDate)}
                       </span>
                     </>
                   )}
                 </div>
-                <h3 className="font-display font-extrabold text-base text-white">
+                <h3 className="font-display font-extrabold text-base text-[#1F2937]">
                   {s.title}
                 </h3>
                 {s.description && (
-                  <p className="text-xs text-[#C4CAD4]">{s.description}</p>
+                  <p className="text-xs text-[#374151]">{s.description}</p>
                 )}
-                <p className="text-xs text-[#A8B0BC]">
+                <p className="text-xs text-[#4B5563]">
                   Evidência: {describeEvidenceRequirements(s.evidenceRules)} ·
                   Início em {formatDateBR(s.startDate)}
                 </p>
@@ -336,7 +336,7 @@ export const RotinaView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setEditingTarget({ series: s })}
-                  className="min-h-[44px] flex-1 px-3.5 rounded-xl bg-[#22252B] hover:bg-[#2a2e36] text-white font-semibold text-xs flex items-center justify-center gap-1.5"
+                  className="min-h-[44px] flex-1 px-3.5 rounded-xl bg-[#FFEDD5] hover:bg-[#FED7AA] text-[#1F2937] font-semibold text-xs flex items-center justify-center gap-1.5"
                 >
                   <Edit3 className="w-4 h-4" aria-hidden="true" />
                   Editar regra
@@ -344,7 +344,7 @@ export const RotinaView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setDeleteTarget({ series: s })}
-                  className="min-h-[44px] px-4 rounded-xl bg-[#22252B] hover:bg-red-950/60 text-red-300 font-semibold text-xs flex items-center justify-center gap-1.5"
+                  className="min-h-[44px] px-4 rounded-xl bg-[#FFEDD5] hover:bg-red-50 text-red-700 font-semibold text-xs flex items-center justify-center gap-1.5"
                 >
                   <Trash2 className="w-4 h-4" aria-hidden="true" />
                   Excluir
@@ -377,19 +377,19 @@ export const RotinaView: React.FC = () => {
       {/* Delete Confirmation Modal */}
       {deleteTarget && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="delete-modal-title"
         >
-          <div className="w-full sm:max-w-md bg-[#1A1C21] border border-[#353941] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 pb-safe">
+          <div className="w-full sm:max-w-md bg-[#FFFFFF] border border-[#FED7AA] rounded-t-3xl sm:rounded-3xl p-5 space-y-4 pb-safe">
             <h3
               id="delete-modal-title"
-              className="font-display font-extrabold text-lg text-white"
+              className="font-display font-extrabold text-lg text-[#1F2937]"
             >
               Excluir compromisso
             </h3>
-            <p className="text-xs text-[#C4CAD4]">
+            <p className="text-xs text-[#374151]">
               {deleteTarget.pivot && deleteTarget.series.recurrenceType !== 'once'
                 ? `Escolha se deseja excluir apenas a ocorrência de ${formatDateBR(
                     deleteTarget.pivot.scheduledDate
@@ -411,7 +411,7 @@ export const RotinaView: React.FC = () => {
                         );
                         setDeleteTarget(null);
                       }}
-                      className="w-full min-h-[46px] rounded-xl bg-[#353941] hover:bg-[#424751] text-white font-semibold text-sm"
+                      className="w-full min-h-[46px] rounded-xl bg-[#FFFFFF] hover:bg-[#FED7AA] text-[#1F2937] font-semibold text-sm"
                     >
                       Excluir só esta ocorrência
                     </button>
@@ -425,7 +425,7 @@ export const RotinaView: React.FC = () => {
                         );
                         setDeleteTarget(null);
                       }}
-                      className="w-full min-h-[46px] rounded-xl bg-red-950/70 border border-red-400/50 text-red-200 font-semibold text-sm"
+                      className="w-full min-h-[46px] rounded-xl bg-red-50 border border-red-400/50 text-red-800 font-semibold text-sm"
                     >
                       Excluir esta e as próximas
                     </button>
@@ -449,7 +449,7 @@ export const RotinaView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
-                className="w-full min-h-[46px] rounded-xl bg-[#22252B] text-[#C4CAD4] font-semibold text-sm"
+                className="w-full min-h-[46px] rounded-xl bg-[#FFEDD5] text-[#374151] font-semibold text-sm"
               >
                 Cancelar
               </button>

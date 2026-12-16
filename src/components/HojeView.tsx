@@ -130,7 +130,7 @@ export const HojeView: React.FC = () => {
     return (
       <div
         key={`${showDate ? 'pend_' : 'chk_'}${occ.id}`}
-        className={`bg-[#353941] rounded-2xl p-4 space-y-3 transition-opacity ${
+        className={`bg-[#FFFFFF] rounded-2xl p-4 space-y-3 transition-opacity ${
           isCompleted ? 'opacity-75' : ''
         }`}
       >
@@ -146,16 +146,16 @@ export const HojeView: React.FC = () => {
             }
             className={`min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center shrink-0 transition-colors ${
               isCompleted
-                ? 'bg-[#D7FF3F] text-[#111111]'
-                : 'bg-[#22252B] hover:bg-[#2c3038] text-[#A8B0BC] border border-[#4B515C]'
+                ? 'bg-[#F97316] text-[#1F2937]'
+                : 'bg-[#FFEDD5] hover:bg-[#FED7AA] text-[#4B5563] border border-[#FED7AA]'
             }`}
           >
             <Check className="w-5 h-5" aria-hidden="true" />
           </button>
 
           <div className="flex-1 min-w-0 space-y-1">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#C4CAD4] tabular-nums">
-              <span className="font-semibold text-[#D7FF3F]">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#374151] tabular-nums">
+              <span className="font-semibold text-[#C2410C]">
                 {showDate && occ.scheduledDate !== todayKey
                   ? `${formatDateBR(occ.scheduledDate)} · ${occ.scheduledTime}`
                   : occ.scheduledTime}
@@ -167,7 +167,7 @@ export const HojeView: React.FC = () => {
               {occ.isRescheduled && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="text-amber-300">
+                  <span className="text-amber-800">
                     Reagendada (de {formatDateBR(occ.originalDate)} às{' '}
                     {occ.originalTime})
                   </span>
@@ -176,40 +176,40 @@ export const HojeView: React.FC = () => {
               {occ.isExample && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="text-[#A8B0BC]">Exemplo</span>
+                  <span className="text-[#4B5563]">Exemplo</span>
                 </>
               )}
             </div>
 
             <h3
               className={`font-display font-extrabold text-base leading-snug ${
-                isCompleted ? 'line-through text-[#A8B0BC]' : 'text-white'
+                isCompleted ? 'line-through text-[#4B5563]' : 'text-[#1F2937]'
               }`}
             >
               {occ.title}
             </h3>
 
             {occ.description && (
-              <p className="text-xs text-[#C4CAD4] line-clamp-2">
+              <p className="text-xs text-[#374151] line-clamp-2">
                 {occ.description}
               </p>
             )}
 
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#A8B0BC] pt-0.5 tabular-nums">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#4B5563] pt-0.5 tabular-nums">
               {isCompleted ? (
-                <span className="text-[#D7FF3F] font-semibold">
+                <span className="text-[#C2410C] font-semibold">
                   {occ.isLate ? 'Concluída tardia' : 'Concluída'}
                 </span>
               ) : isRunning ? (
-                <span className="text-[#D7FF3F] font-semibold">
+                <span className="text-[#C2410C] font-semibold">
                   Em execução · {formatStopwatch(elapsedMs)}
                 </span>
               ) : elapsedMs > 0 ? (
-                <span className="text-white">
+                <span className="text-[#1F2937]">
                   Pausada em {formatStopwatch(elapsedMs)}
                 </span>
               ) : occ.isDueNow ? (
-                <span className="text-amber-300 font-medium">
+                <span className="text-amber-800 font-medium">
                   Horário atingido — aguardando início
                 </span>
               ) : (
@@ -219,7 +219,7 @@ export const HojeView: React.FC = () => {
               {occ.hasActiveEmergencyExit && occ.emergencyExitUntil && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="text-amber-300">
+                  <span className="text-amber-800">
                     Saída ativa ({formatStopwatch(occ.emergencyExitUntil - nowMs)})
                   </span>
                 </>
@@ -231,21 +231,21 @@ export const HojeView: React.FC = () => {
         {missingHints && missingHints.messages.length > 0 && !isCompleted && (
           <div
             role="alert"
-            className={`rounded-xl bg-[#22252B] border p-3 space-y-2 text-xs ${
+            className={`rounded-xl bg-[#FFEDD5] border p-3 space-y-2 text-xs ${
               missingHints.isPersistenceError
-                ? 'border-red-400/50 text-red-200'
-                : 'border-amber-400/50 text-amber-200'
+                ? 'border-red-400/50 text-red-800'
+                : 'border-amber-400/50 text-amber-900'
             }`}
           >
             <div className="flex items-start gap-2">
               <AlertCircle
                 className={`w-4 h-4 shrink-0 mt-0.5 ${
-                  missingHints.isPersistenceError ? 'text-red-300' : 'text-amber-300'
+                  missingHints.isPersistenceError ? 'text-red-700' : 'text-amber-800'
                 }`}
                 aria-hidden="true"
               />
               <div className="space-y-1">
-                <p className="font-semibold text-white">
+                <p className="font-semibold text-[#1F2937]">
                   {missingHints.isPersistenceError
                     ? 'Não foi possível gravar a conclusão:'
                     : 'O checklist não pode concluir sem evidência completa:'}
@@ -260,7 +260,7 @@ export const HojeView: React.FC = () => {
                 type="button"
                 disabled={completingId === occ.id}
                 onClick={() => void handleChecklistToggle(occ)}
-                className="min-h-[44px] w-full rounded-xl bg-[#D7FF3F] text-[#111111] font-bold text-xs flex items-center justify-center gap-1.5"
+                className="min-h-[44px] w-full rounded-xl bg-[#F97316] text-[#1F2937] font-bold text-xs flex items-center justify-center gap-1.5"
               >
                 Tentar concluir novamente
               </button>
@@ -268,7 +268,7 @@ export const HojeView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setOverlay({ type: 'execucao', occurrenceId: occ.id })}
-                className="min-h-[44px] w-full rounded-xl bg-[#D7FF3F] text-[#111111] font-bold text-xs flex items-center justify-center gap-1.5"
+                className="min-h-[44px] w-full rounded-xl bg-[#F97316] text-[#1F2937] font-bold text-xs flex items-center justify-center gap-1.5"
               >
                 <Play className="w-4 h-4" aria-hidden="true" />
                 Abrir Execução e registrar evidência
@@ -284,7 +284,7 @@ export const HojeView: React.FC = () => {
               onClick={() =>
                 setOverlay({ type: 'execucao', occurrenceId: occ.id })
               }
-              className="min-h-[44px] flex-1 px-3.5 rounded-xl bg-[#D7FF3F] hover:bg-[#c8f030] text-[#111111] font-bold text-xs flex items-center justify-center gap-1.5 whitespace-nowrap"
+              className="min-h-[44px] flex-1 px-3.5 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-[#1F2937] font-bold text-xs flex items-center justify-center gap-1.5 whitespace-nowrap"
             >
               <Play className="w-4 h-4" aria-hidden="true" />
               {isRunning || elapsedMs > 0 ? 'Continuar execução' : 'Executar'}
@@ -292,7 +292,7 @@ export const HojeView: React.FC = () => {
             <button
               type="button"
               onClick={() => setReschedulingOcc(occ)}
-              className="min-h-[44px] px-3.5 rounded-xl bg-[#22252B] hover:bg-[#2a2e36] text-white font-semibold text-xs flex items-center justify-center gap-1.5 whitespace-nowrap"
+              className="min-h-[44px] px-3.5 rounded-xl bg-[#FFEDD5] hover:bg-[#FED7AA] text-[#1F2937] font-semibold text-xs flex items-center justify-center gap-1.5 whitespace-nowrap"
             >
               <CalendarClock className="w-4 h-4" aria-hidden="true" />
               Reagendar
@@ -303,7 +303,7 @@ export const HojeView: React.FC = () => {
                 onClick={() =>
                   setOverlay({ type: 'disciplina', focusOccurrenceId: occ.id })
                 }
-                className="min-h-[44px] px-3 rounded-xl bg-[#22252B] hover:bg-[#2a2e36] text-[#D7FF3F] font-semibold text-xs flex items-center justify-center gap-1.5 whitespace-nowrap"
+                className="min-h-[44px] px-3 rounded-xl bg-[#FFEDD5] hover:bg-[#FED7AA] text-[#C2410C] font-semibold text-xs flex items-center justify-center gap-1.5 whitespace-nowrap"
               >
                 <ShieldAlert className="w-4 h-4" aria-hidden="true" />
                 Disciplina
@@ -320,10 +320,10 @@ export const HojeView: React.FC = () => {
       {/* Top date + primary CTA */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-medium text-[#A8B0BC] capitalize">
+          <p className="text-xs font-medium text-[#4B5563] capitalize">
             {dateLabel}
           </p>
-          <h1 className="font-display font-extrabold text-2xl text-white tracking-tight mt-0.5">
+          <h1 className="font-display font-extrabold text-2xl text-[#1F2937] tracking-tight mt-0.5">
             Hoje
           </h1>
         </div>
@@ -331,7 +331,7 @@ export const HojeView: React.FC = () => {
         <button
           type="button"
           onClick={() => setShowCreateModal(true)}
-          className={`${settings.simpleMode ? 'min-h-[56px] w-full sm:w-auto text-base' : 'min-h-[46px] text-sm'} px-4 rounded-2xl bg-[#D7FF3F] hover:bg-[#c8f030] text-[#111111] font-bold flex items-center justify-center gap-2 whitespace-nowrap shrink-0 active:scale-[0.98] transition-transform`}
+          className={`${settings.simpleMode ? 'min-h-[56px] w-full sm:w-auto text-base' : 'min-h-[46px] text-sm'} px-4 rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-[#1F2937] font-bold flex items-center justify-center gap-2 whitespace-nowrap shrink-0 active:scale-[0.98] transition-transform`}
         >
           <Plus className="w-5 h-5" aria-hidden="true" />
           {settings.simpleMode ? 'Nova tarefa' : 'Novo compromisso'}
@@ -340,20 +340,20 @@ export const HojeView: React.FC = () => {
 
       {/* Examples management notice when active */}
       {settings.examplesActive && (
-        <div className="bg-[#22252B] border border-[#353941] rounded-2xl p-3.5 flex items-center justify-between gap-3">
+        <div className="bg-[#FFEDD5] border border-[#FED7AA] rounded-2xl p-3.5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <Sparkles
-              className="w-4 h-4 text-[#D7FF3F] shrink-0"
+              className="w-4 h-4 text-[#C2410C] shrink-0"
               aria-hidden="true"
             />
-            <p className="text-xs text-[#C4CAD4]">
+            <p className="text-xs text-[#374151]">
               Exemplos opcionais estão visíveis para teste.
             </p>
           </div>
           <button
             type="button"
             onClick={() => void removeExamples()}
-            className="min-h-[44px] px-3 rounded-xl bg-[#353941] hover:bg-[#414650] text-white text-xs font-semibold flex items-center gap-1.5 shrink-0 whitespace-nowrap"
+            className="min-h-[44px] px-3 rounded-xl bg-[#FFFFFF] hover:bg-[#FED7AA] text-[#1F2937] text-xs font-semibold flex items-center gap-1.5 shrink-0 whitespace-nowrap"
           >
             <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
             Remover exemplos
@@ -365,23 +365,23 @@ export const HojeView: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <section
           aria-label="Progresso do dia"
-          className="bg-[#353941] rounded-2xl p-4 space-y-3"
+          className="bg-[#FFFFFF] rounded-2xl p-4 space-y-3"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-[#C4CAD4]">
+            <span className="text-xs font-semibold text-[#374151]">
               Progresso do dia
             </span>
-            <span className="font-display font-extrabold text-xl text-[#D7FF3F] tabular-nums">
+            <span className="font-display font-extrabold text-xl text-[#C2410C] tabular-nums">
               {progressPercent}%
             </span>
           </div>
-          <div className="w-full h-2.5 rounded-full bg-[#22252B] overflow-hidden">
+          <div className="w-full h-2.5 rounded-full bg-[#FFEDD5] overflow-hidden">
             <div
-              className="h-full bg-[#D7FF3F] rounded-full transition-all duration-300"
+              className="h-full bg-[#F97316] rounded-full transition-all duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
-          <p className="text-xs text-[#C4CAD4] tabular-nums">
+          <p className="text-xs text-[#374151] tabular-nums">
             {completedTodayCount} de {totalTodayCount}{' '}
             {totalTodayCount === 1
               ? 'compromisso concluído'
@@ -391,17 +391,17 @@ export const HojeView: React.FC = () => {
 
         <section
           aria-label="Próxima atividade"
-          className="bg-[#353941] rounded-2xl p-4 flex flex-col justify-between gap-3"
+          className="bg-[#FFFFFF] rounded-2xl p-4 flex flex-col justify-between gap-3"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-[#C4CAD4]">
+            <span className="text-xs font-semibold text-[#374151]">
               Próxima atividade
             </span>
             {restrictionEval.barrierActive && (
               <button
                 type="button"
                 onClick={() => setOverlay({ type: 'disciplina' })}
-                className="text-xs font-semibold text-[#D7FF3F] underline underline-offset-2"
+                className="text-xs font-semibold text-[#C2410C] underline underline-offset-2"
               >
                 Abrir Modo Disciplina
               </button>
@@ -411,10 +411,10 @@ export const HojeView: React.FC = () => {
           {nextActivity ? (
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="font-display font-extrabold text-base text-white truncate">
+                <p className="font-display font-extrabold text-base text-[#1F2937] truncate">
                   {nextActivity.title}
                 </p>
-                <p className="text-xs text-[#D7FF3F] tabular-nums mt-0.5">
+                <p className="text-xs text-[#C2410C] tabular-nums mt-0.5">
                   {nextActivity.scheduledDate !== todayKey
                     ? `${formatDateBR(nextActivity.scheduledDate)} · `
                     : ''}
@@ -426,15 +426,15 @@ export const HojeView: React.FC = () => {
                 onClick={() =>
                   setOverlay({ type: 'execucao', occurrenceId: nextActivity.id })
                 }
-                className="min-h-[44px] px-3.5 rounded-xl bg-[#D7FF3F] text-[#111111] font-bold text-xs flex items-center gap-1.5 shrink-0"
+                className="min-h-[44px] px-3.5 rounded-xl bg-[#F97316] text-[#1F2937] font-bold text-xs flex items-center gap-1.5 shrink-0"
               >
                 <Play className="w-4 h-4" aria-hidden="true" />
                 Iniciar
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-2 text-xs text-[#A8B0BC]">
-              <CheckCircle2 className="w-4 h-4 text-[#D7FF3F]" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-xs text-[#4B5563]">
+              <CheckCircle2 className="w-4 h-4 text-[#C2410C]" aria-hidden="true" />
               <span>Nenhuma atividade pendente para agora.</span>
             </div>
           )}
@@ -445,14 +445,14 @@ export const HojeView: React.FC = () => {
       {pendingDueList.length > 0 && (
         <section aria-label="Pendências no horário ou atrasadas" className="space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="font-display font-extrabold text-base text-white flex items-center gap-2">
-              <Clock className="w-4 h-4 text-[#D7FF3F]" aria-hidden="true" />
+            <h2 className="font-display font-extrabold text-base text-[#1F2937] flex items-center gap-2">
+              <Clock className="w-4 h-4 text-[#C2410C]" aria-hidden="true" />
               Pendências ({pendingDueList.length})
             </h2>
             <button
               type="button"
               onClick={() => setOverlay({ type: 'disciplina' })}
-              className="min-h-[44px] px-3 rounded-xl bg-[#22252B] hover:bg-[#353941] text-[#D7FF3F] text-xs font-semibold whitespace-nowrap"
+              className="min-h-[44px] px-3 rounded-xl bg-[#FFEDD5] hover:bg-[#FFEDD5] text-[#C2410C] text-xs font-semibold whitespace-nowrap"
             >
               Testar Disciplina
             </button>
@@ -466,21 +466,21 @@ export const HojeView: React.FC = () => {
       {/* Checklist in chronological time order */}
       <section aria-label="Checklist de hoje" className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="font-display font-extrabold text-base text-white">
+          <h2 className="font-display font-extrabold text-base text-[#1F2937]">
             Checklist do dia
           </h2>
-          <span className="text-xs text-[#A8B0BC] tabular-nums">
+          <span className="text-xs text-[#4B5563] tabular-nums">
             {todayOccurrences.length}{' '}
             {todayOccurrences.length === 1 ? 'item' : 'itens'}
           </span>
         </div>
 
         {todayOccurrences.length === 0 ? (
-          <div className="bg-[#353941] rounded-2xl p-6 text-center space-y-3">
-            <p className="font-display font-extrabold text-base text-white">
+          <div className="bg-[#FFFFFF] rounded-2xl p-6 text-center space-y-3">
+            <p className="font-display font-extrabold text-base text-[#1F2937]">
               Sua agenda de hoje está livre
             </p>
-            <p className="text-xs text-[#C4CAD4] max-w-sm mx-auto leading-relaxed">
+            <p className="text-xs text-[#374151] max-w-sm mx-auto leading-relaxed">
               Crie um compromisso real para testar o ciclo completo de lembrete,
               disciplina e evidência, ou carregue exemplos opcionais.
             </p>
@@ -488,7 +488,7 @@ export const HojeView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowCreateModal(true)}
-                className="min-h-[44px] w-full sm:w-auto px-4 rounded-xl bg-[#D7FF3F] text-[#111111] font-bold text-xs flex items-center justify-center gap-1.5"
+                className="min-h-[44px] w-full sm:w-auto px-4 rounded-xl bg-[#F97316] text-[#1F2937] font-bold text-xs flex items-center justify-center gap-1.5"
               >
                 <Plus className="w-4 h-4" aria-hidden="true" />
                 {settings.simpleMode ? 'Criar primeira tarefa' : 'Criar primeiro compromisso'}
@@ -497,7 +497,7 @@ export const HojeView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => void loadOptionalExamples()}
-                  className="min-h-[44px] w-full sm:w-auto px-4 rounded-xl bg-[#22252B] text-white font-semibold text-xs"
+                  className="min-h-[44px] w-full sm:w-auto px-4 rounded-xl bg-[#FFEDD5] text-[#1F2937] font-semibold text-xs"
                 >
                   Carregar exemplos opcionais
                 </button>

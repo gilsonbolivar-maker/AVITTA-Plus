@@ -3,16 +3,18 @@
 @theme {
   --font-display: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --color-canvas: #111111;
-  --color-card: #353941;
-  --color-card-deep: #22252B;
-  --color-lime: #D7FF3F;
+  --color-canvas: #FFF7ED;
+  --color-card: #FFFFFF;
+  --color-card-deep: #FFEDD5;
+  --color-orange: #F97316;
+  --color-orange-dark: #C2410C;
+  --color-ink: #1F2937;
 }
 
 @layer base {
   html, body {
-    background-color: #111111;
-    color: #FFFFFF;
+    background-color: #FFF7ED;
+    color: #1F2937;
     font-family: var(--font-sans);
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;

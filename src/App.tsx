@@ -22,23 +22,23 @@ const AvittaShell: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-[100dvh] bg-[#111111] text-white flex flex-col items-center justify-center p-6 text-center space-y-2">
-        <p className="font-display font-extrabold text-2xl text-white">AVITTA</p>
-        <p className="text-xs font-semibold text-[#D7FF3F]">
+      <div className="min-h-[100dvh] bg-[#FFF7ED] text-[#1F2937] flex flex-col items-center justify-center p-6 text-center space-y-2">
+        <p className="font-display font-extrabold text-2xl text-[#1F2937]">AVITTA</p>
+        <p className="text-xs font-semibold text-[#C2410C]">
           Sua decisão. Sua ação.
         </p>
-        <p className="text-xs text-[#A8B0BC] pt-2">Carregando dados locais...</p>
+        <p className="text-xs text-[#4B5563] pt-2">Carregando dados locais...</p>
       </div>
     );
   }
 
   if (loadError) {
     return (
-      <div className="min-h-[100dvh] bg-[#111111] text-white flex flex-col items-center justify-center p-6 text-center space-y-3">
-        <p className="font-display font-extrabold text-xl text-white">
+      <div className="min-h-[100dvh] bg-[#FFF7ED] text-[#1F2937] flex flex-col items-center justify-center p-6 text-center space-y-3">
+        <p className="font-display font-extrabold text-xl text-[#1F2937]">
           Erro ao abrir o armazenamento local
         </p>
-        <p className="text-xs text-red-300 max-w-md">{loadError}</p>
+        <p className="text-xs text-red-700 max-w-md">{loadError}</p>
       </div>
     );
   }
@@ -48,7 +48,7 @@ const AvittaShell: React.FC = () => {
   }
 
   return (
-    <div className="min-h-[100dvh] bg-[#111111] text-white flex flex-col">
+    <div className="min-h-[100dvh] bg-[#FFF7ED] text-[#1F2937] flex flex-col">
       <Header />
       <ReminderBanner />
 

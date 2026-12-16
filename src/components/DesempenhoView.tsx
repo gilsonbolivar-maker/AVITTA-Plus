@@ -25,22 +25,22 @@ export const DesempenhoView: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="font-display font-extrabold text-2xl text-white tracking-tight">
+          <h1 className="font-display font-extrabold text-2xl text-[#1F2937] tracking-tight">
             Desempenho
           </h1>
-          <p className="text-xs text-[#A8B0BC] mt-0.5">
+          <p className="text-xs text-[#4B5563] mt-0.5">
             Dados reais registrados neste dispositivo
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#22252B] rounded-2xl w-full sm:w-56">
+        <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#FFEDD5] rounded-2xl w-full sm:w-56">
           <button
             type="button"
             onClick={() => setPeriodDays(7)}
             className={`min-h-[44px] rounded-xl text-xs font-bold transition-colors ${
               periodDays === 7
-                ? 'bg-[#D7FF3F] text-[#111111]'
-                : 'text-[#C4CAD4] hover:text-white'
+                ? 'bg-[#F97316] text-[#1F2937]'
+                : 'text-[#374151] hover:text-[#1F2937]'
             }`}
           >
             7 dias
@@ -50,8 +50,8 @@ export const DesempenhoView: React.FC = () => {
             onClick={() => setPeriodDays(30)}
             className={`min-h-[44px] rounded-xl text-xs font-bold transition-colors ${
               periodDays === 30
-                ? 'bg-[#D7FF3F] text-[#111111]'
-                : 'text-[#C4CAD4] hover:text-white'
+                ? 'bg-[#F97316] text-[#1F2937]'
+                : 'text-[#374151] hover:text-[#1F2937]'
             }`}
           >
             30 dias
@@ -61,56 +61,56 @@ export const DesempenhoView: React.FC = () => {
 
       {/* Summary KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="bg-[#353941] rounded-2xl p-4 space-y-1">
-          <span className="text-xs text-[#C4CAD4]">Cumprimento</span>
-          <p className="font-display font-extrabold text-3xl text-[#D7FF3F] tabular-nums">
+        <div className="bg-[#FFFFFF] rounded-2xl p-4 space-y-1">
+          <span className="text-xs text-[#374151]">Cumprimento</span>
+          <p className="font-display font-extrabold text-3xl text-[#C2410C] tabular-nums">
             {stats.completionRatePercent}%
           </p>
-          <p className="text-[11px] text-[#A8B0BC] tabular-nums">
+          <p className="text-[11px] text-[#4B5563] tabular-nums">
             {stats.completedTotal} de {stats.totalOccurrences} ocorrências
           </p>
         </div>
 
-        <div className="bg-[#353941] rounded-2xl p-4 space-y-1">
-          <span className="text-xs text-[#C4CAD4]">Concluídas</span>
-          <p className="font-display font-extrabold text-3xl text-white tabular-nums">
+        <div className="bg-[#FFFFFF] rounded-2xl p-4 space-y-1">
+          <span className="text-xs text-[#374151]">Concluídas</span>
+          <p className="font-display font-extrabold text-3xl text-[#1F2937] tabular-nums">
             {stats.completedTotal}
           </p>
-          <p className="text-[11px] text-[#A8B0BC] tabular-nums">
+          <p className="text-[11px] text-[#4B5563] tabular-nums">
             {stats.completedOnTime} no dia · {stats.completedLate} tardia(s)
           </p>
         </div>
 
-        <div className="bg-[#353941] rounded-2xl p-4 space-y-1">
-          <span className="text-xs text-[#C4CAD4]">Pendentes / atrasadas</span>
-          <p className="font-display font-extrabold text-3xl text-white tabular-nums">
+        <div className="bg-[#FFFFFF] rounded-2xl p-4 space-y-1">
+          <span className="text-xs text-[#374151]">Pendentes / atrasadas</span>
+          <p className="font-display font-extrabold text-3xl text-[#1F2937] tabular-nums">
             {stats.pendingNotCompleted}
           </p>
-          <p className="text-[11px] text-[#A8B0BC]">
+          <p className="text-[11px] text-[#4B5563]">
             Sem apagar pendências anteriores
           </p>
         </div>
 
-        <div className="bg-[#353941] rounded-2xl p-4 space-y-1">
-          <span className="text-xs text-[#C4CAD4]">Adiamentos</span>
-          <p className="font-display font-extrabold text-3xl text-white tabular-nums">
+        <div className="bg-[#FFFFFF] rounded-2xl p-4 space-y-1">
+          <span className="text-xs text-[#374151]">Adiamentos</span>
+          <p className="font-display font-extrabold text-3xl text-[#1F2937] tabular-nums">
             {stats.totalReschedules}
           </p>
-          <p className="text-[11px] text-[#A8B0BC] tabular-nums">
+          <p className="text-[11px] text-[#4B5563] tabular-nums">
             Em {stats.rescheduledOccurrences} ocorrência(s)
           </p>
         </div>
       </div>
 
       {/* Bar Chart */}
-      <section className="bg-[#353941] rounded-2xl p-4 sm:p-5 space-y-4">
+      <section className="bg-[#FFFFFF] rounded-2xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h2 className="font-display font-extrabold text-base text-white">
+          <h2 className="font-display font-extrabold text-base text-[#1F2937]">
             Evolução dos últimos {periodDays} dias
           </h2>
-          <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#C4CAD4]">
+          <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#374151]">
             <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm bg-[#D7FF3F]" aria-hidden="true" />
+              <span className="w-2.5 h-2.5 rounded-sm bg-[#F97316]" aria-hidden="true" />
               No dia
             </span>
             <span className="flex items-center gap-1.5">
@@ -118,14 +118,14 @@ export const DesempenhoView: React.FC = () => {
               Tardia
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm bg-[#5B6270]" aria-hidden="true" />
+              <span className="w-2.5 h-2.5 rounded-sm bg-[#9CA3AF]" aria-hidden="true" />
               Pendente
             </span>
           </div>
         </div>
 
         {stats.totalOccurrences === 0 ? (
-          <div className="py-10 text-center text-xs text-[#A8B0BC]">
+          <div className="py-10 text-center text-xs text-[#4B5563]">
             Ainda não há ocorrências programadas neste período de {periodDays} dias.
           </div>
         ) : (
@@ -158,16 +158,16 @@ export const DesempenhoView: React.FC = () => {
                     title={`${day.label}: ${day.completedOnTime} no dia, ${day.completedLate} tardia(s), ${day.pending} pendente(s), ${day.rescheduled} reagendada(s)`}
                   >
                     <div
-                      className="w-full max-w-[26px] rounded-t-md overflow-hidden flex flex-col-reverse bg-[#22252B]"
+                      className="w-full max-w-[26px] rounded-t-md overflow-hidden flex flex-col-reverse bg-[#FFEDD5]"
                       style={{ height: `${heightPct}%` }}
                     >
                       {total === 0 ? (
-                        <div className="w-full h-full bg-[#22252B]" />
+                        <div className="w-full h-full bg-[#FFEDD5]" />
                       ) : (
                         <>
                           {onTimePct > 0 && (
                             <div
-                              className="w-full bg-[#D7FF3F]"
+                              className="w-full bg-[#F97316]"
                               style={{ height: `${onTimePct}%` }}
                             />
                           )}
@@ -179,7 +179,7 @@ export const DesempenhoView: React.FC = () => {
                           )}
                           {pendingPct > 0 && (
                             <div
-                              className="w-full bg-[#5B6270]"
+                              className="w-full bg-[#9CA3AF]"
                               style={{ height: `${pendingPct}%` }}
                             />
                           )}
@@ -187,7 +187,7 @@ export const DesempenhoView: React.FC = () => {
                       )}
                     </div>
                     {periodDays === 7 && (
-                      <span className="text-[10px] text-[#C4CAD4] tabular-nums whitespace-nowrap">
+                      <span className="text-[10px] text-[#374151] tabular-nums whitespace-nowrap">
                         {day.label}
                       </span>
                     )}
@@ -196,7 +196,7 @@ export const DesempenhoView: React.FC = () => {
               })}
             </div>
             {periodDays === 30 && (
-              <div className="flex justify-between text-[10px] text-[#A8B0BC] pt-2 tabular-nums">
+              <div className="flex justify-between text-[10px] text-[#4B5563] pt-2 tabular-nums">
                 <span>{stats.dailyBreakdown[0]?.label}</span>
                 <span>
                   {stats.dailyBreakdown[Math.floor(stats.dailyBreakdown.length / 2)]?.label}
@@ -211,10 +211,10 @@ export const DesempenhoView: React.FC = () => {
       </section>
 
       {/* Transparent Calculation Explanation */}
-      <section className="bg-[#22252B] rounded-2xl p-4 flex items-start gap-3">
-        <Info className="w-5 h-5 text-[#D7FF3F] shrink-0 mt-0.5" aria-hidden="true" />
-        <div className="space-y-1.5 text-xs text-[#C4CAD4] leading-relaxed">
-          <p className="font-bold text-white">Como os percentuais são calculados</p>
+      <section className="bg-[#FFEDD5] rounded-2xl p-4 flex items-start gap-3">
+        <Info className="w-5 h-5 text-[#C2410C] shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="space-y-1.5 text-xs text-[#374151] leading-relaxed">
+          <p className="font-bold text-[#1F2937]">Como os percentuais são calculados</p>
           <p>
             A taxa de cumprimento divide o total de ocorrências concluídas (no
             dia ou tardias) pelo total de ocorrências programadas nos últimos{' '}

@@ -25,8 +25,8 @@ export default defineConfig(() => {
           description:
             'Cumpra o que você decidiu fazer: agenda interna, modo disciplina e evidências locais.',
           lang: 'pt-BR',
-          theme_color: '#111111',
-          background_color: '#111111',
+          theme_color: '#F97316',
+          background_color: '#FFF7ED',
           display: 'standalone',
           orientation: 'portrait-primary',
           start_url: '/',

@@ -66,26 +66,26 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+      className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="quick-task-title"
     >
       <form
         onSubmit={(e) => void handleSubmit(e)}
-        className="w-full sm:max-w-md bg-[#1A1C21] border border-[#353941] rounded-t-3xl sm:rounded-3xl p-5 space-y-5"
+        className="w-full sm:max-w-md bg-[#FFFFFF] border border-[#FED7AA] rounded-t-3xl sm:rounded-3xl p-5 space-y-5"
       >
         <div className="flex items-center justify-between">
           <h2
             id="quick-task-title"
-            className="font-display font-extrabold text-xl text-white"
+            className="font-display font-extrabold text-xl text-[#1F2937]"
           >
             Nova tarefa
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] min-w-[44px] rounded-xl bg-[#22252B] text-white flex items-center justify-center"
+            className="min-h-[44px] min-w-[44px] rounded-xl bg-[#FFEDD5] text-[#1F2937] flex items-center justify-center"
             aria-label="Fechar"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -93,7 +93,7 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({
         </div>
 
         <label className="block space-y-2">
-          <span className="text-sm font-bold text-white">1. O que você vai fazer?</span>
+          <span className="text-sm font-bold text-[#1F2937]">1. O que você vai fazer?</span>
           <input
             type="text"
             value={title}
@@ -101,22 +101,22 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({
             placeholder="Ex.: Caminhar 20 minutos"
             autoFocus
             maxLength={80}
-            className="w-full min-h-[52px] rounded-2xl bg-[#22252B] border border-[#353941] px-4 text-base text-white placeholder:text-[#6B7280] focus:outline-none focus:border-[#D7FF3F]"
+            className="w-full min-h-[52px] rounded-2xl bg-[#FFEDD5] border border-[#FED7AA] px-4 text-base text-[#1F2937] placeholder:text-[#4B5563] focus:outline-none focus:border-[#F97316]"
           />
         </label>
 
         <label className="block space-y-2">
-          <span className="text-sm font-bold text-white">2. Que horas?</span>
+          <span className="text-sm font-bold text-[#1F2937]">2. Que horas?</span>
           <input
             type="time"
             value={time}
             onChange={(e) => setTime(e.target.value)}
-            className="w-full min-h-[52px] rounded-2xl bg-[#22252B] border border-[#353941] px-4 text-base text-white focus:outline-none focus:border-[#D7FF3F]"
+            className="w-full min-h-[52px] rounded-2xl bg-[#FFEDD5] border border-[#FED7AA] px-4 text-base text-[#1F2937] focus:outline-none focus:border-[#F97316]"
           />
         </label>
 
         <fieldset className="space-y-2">
-          <legend className="text-sm font-bold text-white mb-2">3. Repetir?</legend>
+          <legend className="text-sm font-bold text-[#1F2937] mb-2">3. Repetir?</legend>
           <div className="grid grid-cols-3 gap-2">
             {REPEAT_OPTIONS.map((opt) => (
               <button
@@ -126,8 +126,8 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({
                 aria-pressed={repeat === opt.id}
                 className={`min-h-[52px] rounded-2xl text-sm font-bold transition-colors ${
                   repeat === opt.id
-                    ? 'bg-[#D7FF3F] text-[#111111]'
-                    : 'bg-[#22252B] text-white'
+                    ? 'bg-[#F97316] text-[#1F2937]'
+                    : 'bg-[#FFEDD5] text-[#1F2937]'
                 }`}
               >
                 {opt.label}
@@ -136,12 +136,12 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({
           </div>
         </fieldset>
 
-        <p className="text-xs text-[#A8B0BC]">
+        <p className="text-xs text-[#4B5563]">
           Você recebe lembrete e conclui com uma foto.
         </p>
 
         {error && (
-          <p role="alert" className="text-sm font-semibold text-red-300">
+          <p role="alert" className="text-sm font-semibold text-red-700">
             {error}
           </p>
         )}
@@ -149,7 +149,7 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({
         <button
           type="submit"
           disabled={saving}
-          className="w-full min-h-[56px] rounded-2xl bg-[#D7FF3F] text-[#111111] font-extrabold text-base active:scale-[0.99] transition-transform disabled:opacity-60"
+          className="w-full min-h-[56px] rounded-2xl bg-[#F97316] text-[#1F2937] font-extrabold text-base active:scale-[0.99] transition-transform disabled:opacity-60"
         >
           {saving ? 'Salvando...' : 'Salvar tarefa'}
         </button>
@@ -157,7 +157,7 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({
         <button
           type="button"
           onClick={onOpenFullForm}
-          className="w-full min-h-[44px] text-xs font-semibold text-[#A8B0BC] underline"
+          className="w-full min-h-[44px] text-xs font-semibold text-[#4B5563] underline"
         >
           Mais opções (duração, prioridade, tipo de prova)
         </button>

@@ -218,6 +218,20 @@ export const ConfiguracoesView: React.FC = () => {
 
       <div className="flex-1 overflow-y-auto px-4 py-5">
         <div className="max-w-2xl mx-auto space-y-5 pb-10">
+          {/* 0. Modo simples */}
+          <section className="bg-[#353941] rounded-3xl p-5 space-y-4">
+            <h2 className="font-display font-extrabold text-base text-white">
+              Jeito de usar
+            </h2>
+            <LargeToggle
+              id="toggle-simple"
+              label="Modo simples"
+              description="Ligado: só as abas Hoje e Minhas tarefas, e Nova tarefa com 3 perguntas. Desligado: todas as abas e opções."
+              checked={settings.simpleMode}
+              onChange={(checked) => void updateSettings({ simpleMode: checked })}
+            />
+          </section>
+
           {/* 1. Lembretes e Permissões */}
           <section className="bg-[#353941] rounded-3xl p-5 space-y-4">
             <h2 className="font-display font-extrabold text-base text-white">

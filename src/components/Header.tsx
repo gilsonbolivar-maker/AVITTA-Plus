@@ -14,7 +14,7 @@ export const Header: React.FC = () => {
         <div className="flex items-center gap-2.5 min-w-0">
           <AvittaLogo size={30} className="shrink-0" />
           <span className="font-display font-extrabold text-lg tracking-tight text-white whitespace-nowrap">
-            AVITTA
+            AVITTA Plus
           </span>
         </div>
 

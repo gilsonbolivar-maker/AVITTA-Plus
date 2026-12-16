@@ -20,8 +20,8 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'AVITTA — Sua decisão. Sua ação.',
-          short_name: 'AVITTA',
+          name: 'AVITTA Plus — Sua decisão. Sua ação.',
+          short_name: 'AVITTA Plus',
           description:
             'Cumpra o que você decidiu fazer: agenda interna, modo disciplina e evidências locais.',
           lang: 'pt-BR',

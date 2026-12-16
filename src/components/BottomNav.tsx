@@ -15,15 +15,22 @@ const TABS: Array<{
 ];
 
 export const BottomNav: React.FC = () => {
-  const { activeTab, setActiveTab } = useAvitta();
+  const { activeTab, setActiveTab, settings } = useAvitta();
+  const tabs = settings.simpleMode
+    ? TABS.filter((t) => t.id === 'hoje' || t.id === 'rotina').map((t) =>
+        t.id === 'rotina' ? { ...t, label: 'Minhas tarefas' } : t
+      )
+    : TABS;
 
   return (
     <nav
       aria-label="Navegação principal"
       className="fixed bottom-0 left-0 right-0 z-40 bg-[#181A1E]/95 backdrop-blur-md border-t border-[#2A2D34] pb-safe"
     >
-      <div className="max-w-5xl mx-auto grid grid-cols-4 items-center h-[58px]">
-        {TABS.map((tab) => {
+      <div
+        className={`max-w-5xl mx-auto grid ${tabs.length === 2 ? 'grid-cols-2' : 'grid-cols-4'} items-center h-[58px]`}
+      >
+        {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
           return (

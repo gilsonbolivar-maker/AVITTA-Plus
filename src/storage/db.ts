@@ -18,6 +18,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   distractions: [...DEFAULT_DISTRACTIONS],
   onboardingChoice: null,
   examplesActive: false,
+  simpleMode: true,
 };
 
 let dbPromise: Promise<IDBDatabase> | null = null;

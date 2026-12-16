@@ -166,6 +166,8 @@ export interface AppSettings {
   distractions: string[];
   onboardingChoice: 'empty' | 'examples' | null;
   examplesActive: boolean;
+  /** Modo simples: menos abas e Nova tarefa com 3 campos */
+  simpleMode: boolean;
 }
 
 export type AppTab = 'hoje' | 'rotina' | 'desempenho' | 'historico';

@@ -21,6 +21,7 @@ import {
 import { formatDateBR, formatDateLongBR } from '../domain/scheduleEngine';
 import type { ResolvedOccurrence } from '../types/avitta';
 import { RescheduleModal } from './RescheduleModal';
+import { QuickTaskModal } from './QuickTaskModal';
 import { TaskFormModal } from './TaskFormModal';
 
 export const HojeView: React.FC = () => {
@@ -38,6 +39,7 @@ export const HojeView: React.FC = () => {
   } = useAvitta();
 
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [showFullForm, setShowFullForm] = useState(false);
   const [reschedulingOcc, setReschedulingOcc] =
     useState<ResolvedOccurrence | null>(null);
   const [blockedHintMap, setBlockedHintMap] = useState<
@@ -329,10 +331,10 @@ export const HojeView: React.FC = () => {
         <button
           type="button"
           onClick={() => setShowCreateModal(true)}
-          className="min-h-[46px] px-4 rounded-2xl bg-[#D7FF3F] hover:bg-[#c8f030] text-[#111111] font-bold text-sm flex items-center justify-center gap-2 whitespace-nowrap shrink-0 active:scale-[0.98] transition-transform"
+          className={`${settings.simpleMode ? 'min-h-[56px] w-full sm:w-auto text-base' : 'min-h-[46px] text-sm'} px-4 rounded-2xl bg-[#D7FF3F] hover:bg-[#c8f030] text-[#111111] font-bold flex items-center justify-center gap-2 whitespace-nowrap shrink-0 active:scale-[0.98] transition-transform`}
         >
           <Plus className="w-5 h-5" aria-hidden="true" />
-          Novo compromisso
+          {settings.simpleMode ? 'Nova tarefa' : 'Novo compromisso'}
         </button>
       </div>
 
@@ -489,7 +491,7 @@ export const HojeView: React.FC = () => {
                 className="min-h-[44px] w-full sm:w-auto px-4 rounded-xl bg-[#D7FF3F] text-[#111111] font-bold text-xs flex items-center justify-center gap-1.5"
               >
                 <Plus className="w-4 h-4" aria-hidden="true" />
-                Criar primeiro compromisso
+                {settings.simpleMode ? 'Criar primeira tarefa' : 'Criar primeiro compromisso'}
               </button>
               {!settings.examplesActive && (
                 <button
@@ -509,8 +511,20 @@ export const HojeView: React.FC = () => {
         )}
       </section>
 
-      {showCreateModal && (
-        <TaskFormModal onClose={() => setShowCreateModal(false)} />
+      {showCreateModal && settings.simpleMode && !showFullForm && (
+        <QuickTaskModal
+          onClose={() => setShowCreateModal(false)}
+          onOpenFullForm={() => setShowFullForm(true)}
+        />
+      )}
+
+      {showCreateModal && (!settings.simpleMode || showFullForm) && (
+        <TaskFormModal
+          onClose={() => {
+            setShowCreateModal(false);
+            setShowFullForm(false);
+          }}
+        />
       )}
 
       {reschedulingOcc && (

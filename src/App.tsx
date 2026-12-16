@@ -7,13 +7,18 @@ import { ExecucaoView } from './components/ExecucaoView';
 import { Header } from './components/Header';
 import { HistoricoView } from './components/HistoricoView';
 import { HojeView } from './components/HojeView';
-import { OnboardingGate } from './components/OnboardingGate';
+import { SetupGate } from './components/SetupGate';
 import { ReminderBanner } from './components/ReminderBanner';
 import { RotinaView } from './components/RotinaView';
 import { AvittaProvider, useAvitta } from './context/AvittaContext';
 
 const AvittaShell: React.FC = () => {
-  const { isLoading, loadError, settings, activeTab, overlay } = useAvitta();
+  const { isLoading, loadError, settings, activeTab: chosenTab, overlay } = useAvitta();
+  // No Modo simples só existem as abas Hoje e Minhas tarefas.
+  const activeTab =
+    settings.simpleMode && (chosenTab === 'desempenho' || chosenTab === 'historico')
+      ? 'hoje'
+      : chosenTab;
 
   if (isLoading) {
     return (
@@ -39,7 +44,7 @@ const AvittaShell: React.FC = () => {
   }
 
   if (settings.onboardingChoice === null) {
-    return <OnboardingGate />;
+    return <SetupGate />;
   }
 
   return (

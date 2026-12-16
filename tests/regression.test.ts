@@ -9,6 +9,7 @@ import {
   opUpdateSeriesWithScope,
 } from '../src/domain/avittaOperations';
 import { validateOccurrenceChecklistCompletion } from '../src/domain/evidenceRules';
+import { buildQuickSeriesInput } from '../src/domain/quickTask';
 import {
   addDaysToKey,
   getNextMatchingDates,
@@ -1112,6 +1113,30 @@ async function runTests() {
     assert.equal(matching46.length, 1, 'Conclusão tardia não deve duplicar ocorrência');
     assert.equal(matching46[0].status, 'completed');
     assert.equal(matching46[0].isLate, true);
+  });
+
+  await test('7. Modo simples: "Só hoje", "Todo dia" e "Seg a sex" geram as ocorrências certas', async () => {
+    const today = '2026-12-16'; // quarta-feira
+    const now = localTimestamp(today, '08:00');
+    const base = { title: '  Caminhar  ', time: '18:00', todayKey: today, reminderAtTime: true, reminder10MinBefore: true };
+    const from = today;
+    const to = addDaysToKey(today, 6); // qua..ter (inclui sáb e dom)
+
+    const once = await opCreateSeries(buildQuickSeriesInput({ ...base, repeat: 'hoje' }), now);
+    assert.equal(once.series.title, 'Caminhar');
+    assert.equal(once.series.evidenceRules.requirePhoto, true, 'Prova padrão deve ser foto');
+    assert.deepEqual(
+      resolveOccurrencesInRange([once.series], [], from, to, now).map((o) => o.scheduledDate),
+      [today]
+    );
+
+    const daily = await opCreateSeries(buildQuickSeriesInput({ ...base, repeat: 'todo_dia' }), now);
+    assert.equal(resolveOccurrencesInRange([daily.series], [], from, to, now).length, 7);
+
+    const weekdays = await opCreateSeries(buildQuickSeriesInput({ ...base, repeat: 'dias_uteis' }), now);
+    const dates = resolveOccurrencesInRange([weekdays.series], [], from, to, now).map((o) => o.scheduledDate);
+    assert.deepEqual(dates, ['2026-12-16', '2026-12-17', '2026-12-18', '2026-12-21', '2026-12-22']);
+    assert.ok(resolveOccurrencesInRange([weekdays.series], [], from, to, now).every((o) => o.scheduledTime === '18:00'));
   });
 
   const failed = results.filter((r) => !r.passed);

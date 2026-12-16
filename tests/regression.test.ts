@@ -12,6 +12,7 @@ import { validateOccurrenceChecklistCompletion } from '../src/domain/evidenceRul
 import { buildQuickSeriesInput } from '../src/domain/quickTask';
 import {
   addDaysToKey,
+  createEmptyOccurrenceRecord,
   getNextMatchingDates,
   makeOccurrenceId,
   resolveAllPendingUpToNow,
@@ -20,6 +21,7 @@ import {
   resolveOccurrencesInRange,
   toLocalDateKey,
 } from '../src/domain/scheduleEngine';
+import { buildBlockerWindows } from '../src/services/nativeBlocker';
 import {
   evaluateActiveReminders,
   makeReminderKey,
@@ -1137,6 +1139,47 @@ async function runTests() {
     const dates = resolveOccurrencesInRange([weekdays.series], [], from, to, now).map((o) => o.scheduledDate);
     assert.deepEqual(dates, ['2026-12-16', '2026-12-17', '2026-12-18', '2026-12-21', '2026-12-22']);
     assert.ok(resolveOccurrencesInRange([weekdays.series], [], from, to, now).every((o) => o.scheduledTime === '18:00'));
+  });
+
+  // --------------------------------------------------------------------------
+  // 8. Bloqueio real (Android): janelas enviadas ao serviço de Acessibilidade
+  // --------------------------------------------------------------------------
+  await test('8. Bloqueio real: bloqueia no horário, respeita saída de emergência e ignora concluídas', async () => {
+    const today = '2026-12-16';
+    const created = await opCreateSeries(
+      buildQuickSeriesInput({ title: 'Estudar', time: '18:00', todayKey: today, repeat: 'todo_dia', reminderAtTime: true, reminder10MinBefore: true }),
+      localTimestamp(today, '08:00')
+    );
+    const series = [created.series];
+    const isBlocked = (windows: ReturnType<typeof buildBlockerWindows>, now: number) =>
+      windows.some((w) => w.start <= now && now >= w.exitUntil);
+
+    // 08:00: tarefa ainda não chegou. Nada bloqueado, mas o Android já recebe hoje + 7 dias.
+    const morning = localTimestamp(today, '08:00');
+    const w1 = buildBlockerWindows(series, [], morning);
+    assert.equal(w1.length, 8);
+    assert.equal(isBlocked(w1, morning), false);
+    // Mesmo com o AVITTA fechado, às 18:00 o Android passa a bloquear com os dados enviados de manhã.
+    assert.equal(isBlocked(w1, localTimestamp(today, '18:00')), true);
+    assert.equal(w1[0].title, 'Estudar');
+
+    // 18:05 com saída de emergência de 10 min: liberado até 18:15, bloqueado depois.
+    const at1805 = localTimestamp(today, '18:05');
+    const todayOcc = resolveOccurrencesInRange(series, [], today, today, at1805)[0];
+    const withExit: OccurrenceRecord = {
+      ...createEmptyOccurrenceRecord(todayOcc),
+      emergencyExitUsed: true,
+      emergencyExitUntil: at1805 + 10 * 60_000,
+    };
+    const w2 = buildBlockerWindows(series, [withExit], at1805);
+    assert.equal(isBlocked(w2, at1805), false);
+    assert.equal(isBlocked(w2, localTimestamp(today, '18:16')), true);
+
+    // Concluída: some da lista e não bloqueia mais.
+    const done: OccurrenceRecord = { ...withExit, status: 'completed', completedAt: at1805 };
+    const w3 = buildBlockerWindows(series, [done], localTimestamp(today, '18:20'));
+    assert.equal(w3.length, 7);
+    assert.equal(isBlocked(w3, localTimestamp(today, '18:20')), false);
   });
 
   const failed = results.filter((r) => !r.passed);

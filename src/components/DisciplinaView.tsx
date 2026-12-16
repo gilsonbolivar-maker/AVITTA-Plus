@@ -13,7 +13,9 @@ import { DISCIPLINE_CONFIG } from '../config/disciplineConfig';
 import { useAvitta } from '../context/AvittaContext';
 import { describeEvidenceRequirements, formatStopwatch } from '../domain/evidenceRules';
 import { formatDateBR } from '../domain/scheduleEngine';
+import { isNativeAndroid } from '../services/nativeBlocker';
 import { restrictionController } from '../services/restrictionService';
+import { NativeBlockerCard } from './NativeBlockerCard';
 import type { ResolvedOccurrence } from '../types/avitta';
 import { RescheduleModal } from './RescheduleModal';
 
@@ -127,7 +129,11 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
 
       <div className="flex-1 overflow-y-auto px-4 py-5">
         <div className="max-w-2xl mx-auto space-y-5 pb-8">
-          {/* Mandatory PWA Simulation Disclaimer */}
+          {/* APK Android: bloqueio real */}
+          <NativeBlockerCard />
+
+          {/* Mandatory PWA Simulation Disclaimer (só no navegador) */}
+          {!isNativeAndroid() && (
           <div className="bg-[#FFFFFF] rounded-2xl p-4 space-y-2">
             <div className="flex items-start gap-3">
               <ShieldAlert
@@ -147,6 +153,7 @@ export const DisciplinaView: React.FC<DisciplinaViewProps> = ({
               </div>
             </div>
           </div>
+          )}
 
           {/* Simulated App Interception Banner */}
           {simulatedResult && (

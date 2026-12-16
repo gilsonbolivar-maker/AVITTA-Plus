@@ -22,6 +22,8 @@ import {
 } from '../services/notificationsService';
 import { usePWAInstall } from '../services/pwaInstall';
 import { AvittaLogo } from './AvittaLogo';
+import { isNativeAndroid } from '../services/nativeBlocker';
+import { NativeBlockerCard } from './NativeBlockerCard';
 
 function permissionLabel(state: PermissionVisualState): string {
   switch (state) {
@@ -320,13 +322,17 @@ export const ConfiguracoesView: React.FC = () => {
                 Modo Disciplina — ALMOST
               </h2>
               <p className="text-xs font-semibold text-[#C2410C]">
-                Simulação — este PWA não bloqueia outros aplicativos
+                {isNativeAndroid()
+                  ? 'Bloqueio real no Android (pela Acessibilidade)'
+                  : 'Simulação — este PWA não bloqueia outros aplicativos'}
               </p>
             </div>
 
+            <NativeBlockerCard />
+
             <LargeToggle
               id="toggle-sim"
-              label="Barreira simulada ativa"
+              label={isNativeAndroid() ? 'Barreira ativa' : 'Barreira simulada ativa'}
               description={`Quando houver pendência no horário, a simulação intercepta distrações. Saídas de emergência (${DISCIPLINE_CONFIG.EMERGENCY_EXIT_DURATION_MINUTES} min, ${DISCIPLINE_CONFIG.EMERGENCY_EXIT_MAX_PER_OCCURRENCE}x por ocorrência) ficam registradas no Histórico.`}
               checked={settings.disciplineSimulationEnabled}
               onChange={(checked) =>
@@ -337,7 +343,7 @@ export const ConfiguracoesView: React.FC = () => {
             <div className="border-t border-[#FED7AA] pt-3 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-[#1F2937]">
-                  Lista simulada de distrações ({settings.distractions.length})
+                  {isNativeAndroid() ? 'Apps bloqueados' : 'Lista simulada de distrações'} ({settings.distractions.length})
                 </span>
                 <button
                   type="button"

@@ -23,6 +23,7 @@ import type { ResolvedOccurrence } from '../types/avitta';
 import { RescheduleModal } from './RescheduleModal';
 import { QuickTaskModal } from './QuickTaskModal';
 import { TaskFormModal } from './TaskFormModal';
+import { NativeBlockerCard } from './NativeBlockerCard';
 
 export const HojeView: React.FC = () => {
   const {
@@ -337,6 +338,9 @@ export const HojeView: React.FC = () => {
           {settings.simpleMode ? 'Nova tarefa' : 'Novo compromisso'}
         </button>
       </div>
+
+      {/* APK Android: lembrar de ligar o bloqueio real */}
+      <NativeBlockerCard onlyWhenOff />
 
       {/* Examples management notice when active */}
       {settings.examplesActive && (

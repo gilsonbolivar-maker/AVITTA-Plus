@@ -38,6 +38,11 @@ import {
   RestrictionEvaluation,
   restrictionController,
 } from '../services/restrictionService';
+import {
+  consumeOpenDisciplineRequest,
+  isNativeAndroid,
+  syncNativeBlocker,
+} from '../services/nativeBlocker';
 import { avittaDb, DEFAULT_SETTINGS } from '../storage/db';
 import type {
   ActiveOverlay,
@@ -208,6 +213,28 @@ export const AvittaProvider: React.FC<{ children: React.ReactNode }> = ({
     () => restrictionController.evaluateRestriction(allPendingUpToNow, settings, nowMs),
     [allPendingUpToNow, settings, nowMs]
   );
+
+  // APK Android: envia as tarefas para o bloqueio real (serviço de Acessibilidade).
+  useEffect(() => {
+    if (isLoading || !isNativeAndroid()) return;
+    void syncNativeBlocker(series, occurrences, settings).catch(() => {
+      // Tenta de novo na próxima mudança.
+    });
+  }, [isLoading, series, occurrences, settings, todayKey]);
+
+  // APK Android: veio da tela de bloqueio ("Abrir AVITTA")? Mostra o Modo Disciplina.
+  useEffect(() => {
+    if (!isNativeAndroid()) return;
+    const check = () => {
+      if (document.visibilityState !== 'visible') return;
+      void consumeOpenDisciplineRequest().then((requested) => {
+        if (requested) setOverlay({ type: 'disciplina' });
+      });
+    };
+    check();
+    document.addEventListener('visibilitychange', check);
+    return () => document.removeEventListener('visibilitychange', check);
+  }, []);
 
   // Automatically log emergency exit expiration atomically once when countdown finishes
   useEffect(() => {
